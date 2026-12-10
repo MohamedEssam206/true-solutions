@@ -55,3 +55,7 @@
 ### Fix
 
 * 3D hero logo: the check mark read backwards whenever the logo spun past 90°. The logo now sways gently instead of turning all the way round (scroll animation also ends facing forward), and the check is slightly thicker and glows so it reads like the white check on the logo.
+
+### Improvement
+
+* Contact form email configured locally: Gmail app password for truesolutions.support@gmail.com added to `.env.local` (git-ignored, not committed). SMTP login verified.
