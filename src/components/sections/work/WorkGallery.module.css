@@ -1,0 +1,39 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filters button {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--mute);
+  font: 400 15px/1 var(--font);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.filters button:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+
+.note {
+  margin: 0 0 44px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.empty {
+  color: var(--mute);
+}

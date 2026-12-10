@@ -1,0 +1,47 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font: 500 16px/1 var(--font);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, opacity 0.3s;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ghost {
+  color: var(--ink);
+  background: var(--glass);
+}
+
+.ghost:hover {
+  border-color: var(--line-strong);
+  background: var(--glass-strong);
+}
+
+.primary {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: transparent;
+}
+
+.primary:hover {
+  color: #07070c;
+  background: var(--ice);
+}
+
+/* used on light-on-dark cards (the "different idea" card) */
+.inverse {
+  color: var(--ink);
+  background: var(--bg);
+  border-color: transparent;
+}

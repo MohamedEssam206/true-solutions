@@ -1,0 +1,34 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* flat logo when WebGL isn't available */
+.fallback {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 8vw;
+  width: min(30vw, 340px);
+  height: auto;
+  translate: 0 -50%;
+  filter: drop-shadow(0 30px 60px #6d5efc66);
+}
+
+@media (max-width: 900px) {
+  .fallback {
+    top: 28%;
+    inset-inline-end: 50%;
+    width: 200px;
+    translate: 50% -50%;
+  }
+
+  :global([dir="ltr"]) .fallback {
+    translate: -50% -50%;
+    inset-inline-end: auto;
+    inset-inline-start: 50%;
+  }
+}

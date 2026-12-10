@@ -1,0 +1,27 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 5vw;
+  background: var(--bg);
+  color: var(--ink);
+  direction: ltr;
+}
+
+/* only shown when motion is on and it hasn't played in this session */
+:global(html.anim:not(.loader-seen)) .loader {
+  display: flex;
+}
+
+.loader b {
+  font: 800 clamp(64px, 14vw, 200px)/0.8 var(--font);
+  letter-spacing: -0.04em;
+}
+
+.loader span {
+  font-size: 15px;
+  color: var(--mute);
+}

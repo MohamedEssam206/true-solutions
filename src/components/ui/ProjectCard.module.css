@@ -1,0 +1,114 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.project[hidden] {
+  display: none;
+}
+
+.cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  grid-template-rows: 10px 1fr 1fr;
+  gap: 10px;
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+.cover span {
+  border-radius: 12px;
+  background: #ffffff26;
+  backdrop-filter: blur(6px);
+  transition: transform 0.5s;
+}
+
+.cover span:first-child {
+  grid-column: 1 / -1;
+  width: 35%;
+  background: #ffffffcc;
+}
+
+.cover span:nth-child(2) {
+  grid-row: span 2;
+  background: #ffffff1a;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, var(--shade));
+}
+
+.project:hover .cover span {
+  transform: translateY(-4px);
+}
+
+.category {
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.project h3 {
+  margin: 4px 0;
+  font-size: 24px;
+}
+
+.project p {
+  margin: 0 0 14px;
+  color: var(--mute);
+}
+
+/* entrance: hidden until data-inview is set */
+:global(.anim) .project {
+  opacity: 0;
+  transform: translateY(80px) scale(0.9);
+  filter: blur(10px);
+  transition: opacity 0.9s ease, transform 1.2s var(--ease-out), filter 0.9s ease;
+}
+
+:global(.anim) .project .cover {
+  clip-path: inset(16% 16% 16% 16% round 26px);
+  transition: clip-path 1.3s var(--ease-out);
+}
+
+:global(.anim) .project :is(.category, h3, p) {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease 0.35s, transform 1s var(--ease-out) 0.35s;
+}
+
+:global(.anim) .project[data-inview] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+:global(.anim) .project[data-inview] .cover {
+  clip-path: inset(0 0 0 0 round 26px);
+}
+
+:global(.anim) .project[data-inview] :is(.category, h3, p) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,101 @@
+.list {
+  display: grid;
+  gap: 4px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: color 0.3s;
+}
+
+a.row:hover {
+  color: var(--accent);
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--accent);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.whatsapp {
+  color: var(--whatsapp);
+}
+
+a.row:hover .whatsapp {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #fff;
+}
+
+a.row:hover .phone {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* footer version: tighter, no dividers */
+.compact {
+  margin: 0;
+  gap: 2px;
+}
+
+.compact .row {
+  gap: 12px;
+  padding: 6px 0;
+  border: 0;
+  color: var(--mute);
+}
+
+.compact a.row:hover {
+  color: var(--ink);
+}
+
+.compact .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--ink);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.facebook:hover {
+  background: var(--facebook);
+  border-color: var(--facebook);
+  color: #fff;
+}
+
+.whatsappSocial:hover {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #fff;
+}

@@ -1,0 +1,31 @@
+.statement {
+  z-index: 2;
+}
+
+.text {
+  max-width: 24ch;
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: clamp(28px, 4.2vw, 58px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+:global([dir="ltr"]) .text {
+  max-width: 28ch;
+  line-height: 1.3;
+}
+
+:global(.anim) .text [data-word] {
+  opacity: 0.14;
+}
+
+.key {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .text {
+    max-width: none;
+  }
+}

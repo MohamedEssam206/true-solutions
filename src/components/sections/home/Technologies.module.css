@@ -1,0 +1,19 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.group {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+}
+
+.group h3 {
+  margin-bottom: 20px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--mute);
+}

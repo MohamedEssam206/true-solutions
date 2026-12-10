@@ -1,0 +1,107 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* small product illustration in the corner of wide cards */
+.mock {
+  position: absolute;
+  top: 28px;
+  inset-inline-end: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 10px 1fr 1fr;
+  gap: 8px;
+  width: 52%;
+  height: 58%;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transform: rotate(-4deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:global(article):hover > .mock {
+  transform: rotate(0) translateY(-6px);
+}
+
+.mock span {
+  border-radius: 8px;
+  background: var(--glass-strong);
+}
+
+.mock span:first-child {
+  grid-column: 1 / -1;
+  width: 40%;
+  background: var(--line-strong);
+}
+
+.mock span:nth-child(2) {
+  background: linear-gradient(135deg, var(--brand), var(--ice));
+  opacity: 0.85;
+}
+
+.code {
+  display: block;
+  direction: ltr;
+  white-space: pre;
+  font: 13px/1.9 ui-monospace, Consolas, monospace;
+  color: var(--mute);
+}
+
+.code b {
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.code u {
+  text-decoration: none;
+  color: var(--brand);
+}
+
+.invite {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 280px;
+  padding: 34px;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.invite h3 {
+  font-size: 24px;
+}
+
+.invite p {
+  margin: 0;
+  opacity: 0.72;
+}
+
+.invite > a {
+  align-self: flex-start;
+}
+
+@media (max-width: 1000px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mock {
+    display: none;
+  }
+
+  .invite {
+    min-height: 220px;
+  }
+}

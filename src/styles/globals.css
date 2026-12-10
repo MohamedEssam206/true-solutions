@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Design tokens — night (default) and day modes
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --bg: #07070c;
+  --ink: #f4f4f8;
+  --mute: #9c9cb4;
+  --soft: #c4c4d6;
+  --line: #ffffff17;
+  --line-strong: #ffffff40;
+  --glass: #ffffff08;
+  --glass-strong: #ffffff12;
+  --nav: #0b0b14b3;
+  --surface: #0d0d18;
+  --shade: #07070c99;
+  --field: #ffffff2e;
+  --brand: #6d5efc;
+  --ice: #7fe7ff;
+  --accent: #7fe7ff; /* readable ice tone for text and lines */
+  --glow-opacity: 0.55;
+  --whatsapp: #25d366;
+  --facebook: #1877f2;
+  --danger: #e5484d;
+
+  --font: var(--font-alexandria), system-ui, sans-serif;
+  --radius-lg: 28px;
+  --radius-md: 22px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: max(5vw, 18px);
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+  --bg: #f6f6fb;
+  --ink: #0d0d1a;
+  --mute: #585870;
+  --soft: #33334a;
+  --line: #0d0d1a17;
+  --line-strong: #0d0d1a3d;
+  --glass: #0d0d1a06;
+  --glass-strong: #0d0d1a0d;
+  --nav: #ffffffc9;
+  --surface: #ffffff;
+  --shade: #0d0d1a33;
+  --field: #0d0d1a33;
+  --accent: #0a86a6;
+  --glow-opacity: 0.28;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 300 17px/1.8 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(34px, 5vw, 64px);
+}
+
+em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--accent), var(--brand));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Layout primitives shared by every section
+   ========================================================================== */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.band {
+  position: relative;
+  z-index: 2; /* above the fixed 3D canvas */
+  padding: clamp(80px, 11vw, 160px) var(--gutter);
+  background: var(--bg);
+}
+
+.band.see-through {
+  background: transparent;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.tag::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.lead {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--mute);
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* the brand mark follows the colour mode */
+/* icons drawn with strokes flip with the reading direction when they point somewhere */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   Split headings: every word sits in its own mask (see SplitHeading)
+   ========================================================================== */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word-mask > span {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Starting states for scroll animations (only when motion is allowed)
+   ========================================================================== */
+.anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(60px);
+  filter: blur(10px);
+}
+
+.anim [data-reveal="pop"] {
+  transform: scale(0);
+  filter: none;
+}
+
+.anim [data-split] {
+  visibility: hidden;
+}
+
+.anim [data-card3d] {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Smooth scroll (Lenis)
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* a modal is open: the page behind it must not scroll */
+html.scroll-locked {
+  overflow: hidden;
+}

@@ -1,0 +1,215 @@
+.nav {
+  position: fixed;
+  top: 18px;
+  inset-inline: max(3vw, 12px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px;
+  padding-inline-start: 22px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s;
+}
+
+.hidden {
+  transform: translateY(-140%);
+}
+
+.menu {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 99px;
+  font-size: 15px;
+  color: var(--mute);
+  transition: color 0.3s, background 0.3s;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--glass-strong);
+}
+
+/* ---------- services dropdown ---------- */
+.dropdown {
+  position: relative;
+}
+
+.dropdownButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s;
+}
+
+.dropdownButton svg {
+  transition: rotate 0.3s;
+}
+
+.dropdownButton:hover,
+.dropdownButton[data-active],
+.dropdownOpen .dropdownButton {
+  color: var(--ink);
+  background: var(--glass-strong);
+}
+
+.dropdownOpen .dropdownButton svg {
+  rotate: 180deg;
+}
+
+.submenu {
+  position: absolute;
+  top: calc(100% + 16px);
+  inset-inline-start: 0;
+  min-width: 280px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 24px 50px -20px #00000080;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.dropdownOpen .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.menu .submenu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+
+.subIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--glass-strong);
+  color: var(--accent);
+}
+
+.menu .subAll a {
+  justify-content: space-between;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 14px 14px;
+  color: var(--accent);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menuButton {
+  display: none;
+}
+
+.cta {
+  min-height: 46px;
+  padding: 0 20px;
+}
+
+@media (max-width: 900px) {
+  .menuButton {
+    display: grid;
+  }
+
+  .tools {
+    margin-inline-start: auto;
+  }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline: 0;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    box-shadow: 0 24px 50px -20px #00000059;
+  }
+
+  .open .menu {
+    display: flex;
+  }
+
+  .menu {
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+
+  .dropdownButton {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+
+  .submenu {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 4px 0 4px;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .dropdownOpen .submenu {
+    display: block;
+  }
+
+  .menu a {
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta {
+    display: none;
+  }
+}

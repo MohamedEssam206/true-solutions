@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Solutions — نموذج الموقع</title>
+<meta name="claude:search" content="Prototype website for a software company, in Arabic and English with a language switch, and a dark and light mode toggle. A glossy chrome 3D logo travels and spins as the visitor scrolls, headlines slide up from masks and every section reveals on scroll. Separate About Us and Work pages with a category filter, a floating WhatsApp button, contact details with a Facebook link, and a footer with a short company profile, similar to award-winning agency sites.">
+<script>
+/* apply saved language and mode before first paint */
+(() => {
+  const get = k => { try { const v = localStorage.getItem(k); if (v) return v; } catch (e) {} try { return JSON.parse(window.name || '{}')[k] || null; } catch (e) { return null; } };
+  const r = document.documentElement, lang = get('ts-lang') === 'en' ? 'en' : 'ar';
+  r.lang = lang; r.dir = lang === 'en' ? 'ltr' : 'rtl';
+  r.dataset.mode = get('ts-mode') === 'light' ? 'light' : 'dark';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium international software studio — quiet, confident, cinematic.
+   IDEA: the brand hexagon is a chrome object you carry down the page; the site "renders" around it.
+   PICTURE: a glossy 3D logo lit by indigo and ice-blue light over a fine grid; night by default, a bright daylight version on demand.
+   COLOUR and TYPE: ink #07070c / paper #f6f6fb, brand indigo #6d5efc, ice #7fe7ff (deeper #0a86a6 on paper); Alexandria for Arabic and Latin.
+   LAYOUT: loader, hero, manifesto, bento services, 3 latest projects, process, marquee CTA, contact; About Us and Work pages; rich footer; floating WhatsApp. */
+:root{color-scheme:dark;--bg:#07070c;--ink:#f4f4f8;--mute:#9c9cb4;--soft:#c4c4d6;--line:#ffffff17;--line2:#ffffff40;--glass:#ffffff08;--glass2:#ffffff12;--nav:#0b0b14b3;--mock:#0d0d18;--shade:#07070c99;--field:#ffffff2e;--loader:#050508;--hex:#ffffff;--chk:#6d5efc;--a:#6d5efc;--b:#7fe7ff;--b2:#7fe7ff;--glow:.55;--o:right}
+:root[data-mode=light]{color-scheme:light;--bg:#f6f6fb;--ink:#0d0d1a;--mute:#585870;--soft:#33334a;--line:#0d0d1a17;--line2:#0d0d1a3d;--glass:#0d0d1a06;--glass2:#0d0d1a0d;--nav:#ffffffc9;--mock:#ffffff;--shade:#0d0d1a33;--field:#0d0d1a33;--loader:#f6f6fb;--hex:#6d5efc;--chk:#ffffff;--b2:#0a86a6;--glow:.28}
+:root[dir=ltr]{--o:left}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.8 "Alexandria",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px)}
+em{font-style:normal;background:linear-gradient(90deg,var(--b2),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;padding:clamp(80px,11vw,160px) max(5vw,18px)}
+.solid{background:var(--bg)}
+.lead{color:var(--mute);max-width:52ch;margin:0}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:22px}
+.tag::before{content:"";width:28px;height:1px;background:var(--b2)}
+:focus-visible{outline:2px solid var(--b2);outline-offset:4px;border-radius:8px}
+.lg-hex{fill:var(--hex)}.lg-chk{stroke:var(--chk)}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:99px;font:500 16px/1 "Alexandria",sans-serif;border:1px solid var(--line);color:var(--ink);background:var(--glass);cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.btn:hover{border-color:var(--line2);background:var(--glass2)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn.pri:hover{background:var(--b);color:#07070c}
+.btn svg{width:18px;height:18px;transform:scaleX(-1)}
+[dir=ltr] .btn svg{transform:none}
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--loader);color:var(--ink);display:flex;align-items:flex-end;justify-content:space-between;padding:5vw;direction:ltr}
+#loader b{font:800 clamp(64px,14vw,200px)/.8 "Alexandria";letter-spacing:-.04em}
+#loader span{font-size:15px;color:var(--mute)}
+.no-anim #loader,.skip #loader{display:none}
+/* cursor */
+#cur{position:fixed;top:0;left:0;z-index:90;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #ffffff80;border-radius:50%;pointer-events:none;transition:width .3s,height .3s,margin .3s,background .3s;mix-blend-mode:difference;display:none}
+#cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+.fine #cur{display:block}
+/* background fx */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--glow)}
+.bgfx i:nth-child(1){width:46vw;height:46vw;background:#4733e8;inset-inline-end:-10vw;top:5vh;animation:float 14s ease-in-out infinite alternate}
+.bgfx i:nth-child(2){width:30vw;height:30vw;background:#1aa9d6;inset-inline-end:18vw;top:45vh;opacity:calc(var(--glow) * .65);animation:float 18s ease-in-out infinite alternate-reverse}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask:radial-gradient(ellipse 70% 60% at 40% 40%,#000 20%,transparent 75%);opacity:.55}
+[dir=ltr] .bgfx::after{mask:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 75%)}
+@keyframes float{to{transform:translate(8vw,6vh) scale(1.15)}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+main{position:relative;z-index:2}
+/* nav */
+nav{position:fixed;top:18px;inset-inline:max(3vw,12px);z-index:50;display:flex;align-items:center;gap:14px;padding:8px;padding-inline-start:22px;border-radius:99px;background:var(--nav);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);max-width:1180px;margin:0 auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+nav.hide{transform:translateY(-140%)}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px/1 "Alexandria";direction:ltr;letter-spacing:-.01em}
+.logo span b{font-weight:300}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 auto;padding:0}
+nav ul a{display:block;padding:10px 14px;border-radius:99px;font-size:15px;color:var(--mute);transition:.3s}
+nav ul a:hover{color:var(--ink);background:var(--glass2)}
+nav ul a.on{color:var(--ink);background:var(--glass2)}
+nav .btn{min-height:46px;padding:0 20px}
+.tools{display:flex;gap:6px;align-items:center}
+.tbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:500 14px/1 "Alexandria",sans-serif;cursor:pointer;transition:.3s}
+.tbtn:hover{border-color:var(--line2);background:var(--glass2)}
+.tbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-mode=dark] .i-moon,[data-mode=light] .i-sun{display:none}
+.menuBtn{display:none}
+/* hero */
+.hero{position:relative;min-height:max(680px,100vh);display:flex;flex-direction:column;justify-content:center;padding:140px max(5vw,18px) 90px}
+.hero .in{width:min(640px,100%)}
+.hero h1{font-size:clamp(44px,7.2vw,104px);font-weight:800;line-height:1.15;margin-bottom:28px}
+[dir=ltr] .hero h1{font-size:clamp(42px,6.4vw,92px);line-height:1.05}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln>span{display:block}
+.hero .sub{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:46ch;margin:0 0 40px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hint{position:absolute;bottom:34px;inset-inline-start:max(5vw,18px);display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mute)}
+.hint i{position:relative;width:1px;height:46px;background:var(--line);overflow:hidden}
+.hint i::after{content:"";position:absolute;inset:0;background:var(--b2);animation:drop 2s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.fallback{display:none}
+.no-gl .fallback{display:block;position:absolute;inset-inline-end:8vw;top:50%;translate:0 -50%;width:min(30vw,340px);filter:drop-shadow(0 30px 60px #6d5efc66)}
+/* statement */
+.statement p{font-size:clamp(28px,4.2vw,58px);font-weight:500;line-height:1.45;margin:0;max-width:24ch;margin-inline-start:auto}
+[dir=ltr] .statement p{max-width:28ch;line-height:1.3}
+.anim .statement .w{opacity:.14}
+.statement .w.k{color:var(--b2)}
+/* bento */
+.head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:56px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;perspective:1200px}
+.card{position:relative;overflow:hidden;padding:34px;border-radius:28px;background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line);min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#6d5efc2e,transparent 60%)}
+.card:hover::before{opacity:1}
+.card.w2{grid-column:span 2}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute);font-size:16px;max-width:44ch}
+.ico{position:absolute;top:30px;inset-inline-start:34px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass)}
+.ico svg{width:24px;height:24px;fill:none;stroke:var(--b2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mock{position:absolute;top:28px;inset-inline-end:28px;width:52%;height:58%;border-radius:16px;border:1px solid var(--line);background:var(--mock);padding:14px;display:grid;gap:8px;grid-template-rows:10px 1fr 1fr;grid-template-columns:1fr 1fr;transform:rotate(-4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .mock{transform:rotate(0) translateY(-6px)}
+.mock span{border-radius:8px;background:var(--glass2)}.mock span:first-child{grid-column:1/-1;width:40%;background:var(--line2)}
+.mock span:nth-child(2){background:linear-gradient(135deg,var(--a),var(--b));opacity:.85}
+.mock.code{direction:ltr;display:block;font:13px/1.9 ui-monospace,Consolas,monospace;color:var(--mute);white-space:pre}
+.mock.code b{color:var(--b2);font-weight:400}.mock.code u{color:var(--a);text-decoration:none}
+.card.go{background:var(--ink);color:var(--bg);justify-content:space-between}
+.card.go p{color:inherit;opacity:.72}.card.go .btn{align-self:flex-start;background:var(--bg);color:var(--ink)}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.pgrid .proj[hidden]{display:none}
+.pcat{display:block;margin-top:18px;font-size:13px;color:var(--b2)}
+.shot{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line);padding:18px;display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:10px 1fr 1fr;gap:10px}
+.shot span{border-radius:12px;background:#ffffff26;backdrop-filter:blur(6px)}
+.shot span:first-child{grid-column:1/-1;width:35%;background:#ffffffcc}
+.shot span:nth-child(2){grid-row:span 2;background:#ffffff1a}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--shade))}
+.proj:hover .shot span{transform:translateY(-4px);transition:transform .5s}
+.proj h3{font-size:24px;margin:4px 0 4px}
+.proj p{margin:0 0 14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:-34px 0 44px}
+/* filters */
+.flt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.flt button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--mute);font:400 15px/1 "Alexandria",sans-serif;cursor:pointer;transition:.3s}
+.flt button:hover{color:var(--ink);border-color:var(--line2)}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+/* inner pages */
+.view[hidden]{display:none}
+.phero{min-height:68vh;display:flex;align-items:flex-end;padding-top:170px;background:radial-gradient(55% 70% at 12% 0%,#4733e85c,transparent 70%),radial-gradient(40% 55% at 85% 20%,#1aa9d633,transparent 70%),var(--bg)}
+[data-mode=light] .phero{background:radial-gradient(55% 70% at 12% 0%,#6d5efc2e,transparent 70%),radial-gradient(40% 55% at 85% 20%,#1aa9d624,transparent 70%),var(--bg)}
+.phero .wrap{width:100%}
+.phero h1{font-size:clamp(42px,6.4vw,92px);font-weight:800;line-height:1.15;margin-bottom:26px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.story p{margin:0 0 20px;color:var(--soft);font-size:18px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.duo .card,.vals .card{min-height:260px}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.why{list-style:none;margin:0;padding:0;display:grid}
+.why li{display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:18px}
+.why svg{flex:none;width:30px;height:30px;padding:6px;border-radius:50%;background:#7fe7ff1f;stroke:var(--b2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ctab{text-align:center;border-top:1px solid var(--line)}
+.ctab .cta{justify-content:center;margin-top:36px}
+/* process */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;padding:38px 0;position:relative}
+.row::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:var(--line);transform-origin:var(--o);transform:scaleX(var(--sx,1))}
+.row h3{font-size:clamp(26px,3vw,40px);font-weight:500;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.row h3 small{font-size:14px;color:var(--b2);font-weight:400}
+.row p{margin:0;color:var(--mute)}
+/* marquee cta */
+.big{padding:clamp(90px,12vw,170px) 0;text-align:center;overflow:hidden;border-block:1px solid var(--line)}
+/* the marquee runs in its own LTR box: inside the RTL page it would start off-screen */
+.mqw{direction:ltr;text-align:left;overflow:hidden}
+.mq{display:flex;align-items:center;width:max-content;animation:mq 34s linear infinite}
+.mq span{font:800 clamp(56px,10vw,150px)/1.35 "Alexandria";padding-inline:.35em;white-space:nowrap}
+[dir=rtl] .mq span{direction:rtl}
+.mq span:nth-of-type(even){background:linear-gradient(90deg,var(--b2),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mq svg{flex:none;width:clamp(36px,5vw,70px);height:auto}
+@keyframes mq{to{transform:translateX(-50%)}}
+.orb{display:inline-grid;place-items:center;width:170px;height:170px;margin-top:56px;border-radius:50%;background:var(--b);color:#07070c;font:700 18px/1.3 "Alexandria";transition:background .3s}
+.orb:hover{background:var(--ink);color:var(--bg)}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,7vw,110px);align-items:start}
+.facts{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:4px}
+.facts li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.facts li>span,.facts li>a{color:var(--ink)}
+.facts a:hover{color:var(--b2)}
+.num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.socials{display:flex;gap:10px}
+.soc{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);transition:.3s}
+.soc svg{width:20px;height:20px;fill:currentColor}
+.soc.fb:hover{background:#1877f2;border-color:#1877f2;color:#fff}
+.soc.wa:hover{background:#25d366;border-color:#25d366;color:#fff}
+form{display:grid;gap:26px}
+.f{position:relative;display:grid;gap:8px;font-size:14px;color:var(--mute)}
+input,textarea{font:400 18px/1.5 "Alexandria",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--field);padding:10px 0;min-height:50px;border-radius:0;transition:border-color .3s}
+input:focus,textarea:focus{outline:0;border-color:var(--b2)}
+textarea{min-height:110px;resize:vertical}
+.msg{margin:0;min-height:1.6em;color:var(--b2)}
+/* floating whatsapp */
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:60;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 18px;border-radius:99px;background:#25d366;color:#fff;font:500 15px/1 "Alexandria",sans-serif;box-shadow:0 14px 34px -10px #25d36699;transition:transform .3s,box-shadow .3s}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 20px 40px -10px #25d366bb}
+.wa-float svg{width:26px;height:26px;fill:#fff;flex:none}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25d366;animation:ping 2.4s ease-out infinite;pointer-events:none}
+@keyframes ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+/* footer */
+footer{position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:72px max(5vw,18px) 34px;color:var(--mute);font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+footer .logo{color:var(--ink);margin-bottom:18px}
+.blurb{margin:0 0 22px;max-width:44ch}
+footer h4{margin:0 0 16px;color:var(--ink);font-size:15px;font-weight:500}
+.flinks{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.flinks a:hover{color:var(--ink)}
+.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.wm>span{display:inline-block}
+/* initial states for animations (only when GSAP is running) */
+.anim [data-rv]{opacity:0;transform:translateY(60px);filter:blur(10px)}
+.anim .split{visibility:hidden}
+.anim .orb,.anim .mqw,.anim .facts li,.anim .f,.anim form .btn,.anim .fgrid>*,.anim .fbot{opacity:0}
+.anim .proj{opacity:0;transform:translateY(80px) scale(.9);filter:blur(10px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,1,.3,1),filter .9s ease}
+.anim .proj .shot{clip-path:inset(16% 16% 16% 16% round 26px);transition:clip-path 1.3s cubic-bezier(.16,1,.3,1)}
+.anim .proj .pcat,.anim .proj h3,.anim .proj p{opacity:0;transform:translateY(24px);transition:opacity .8s ease .35s,transform 1s cubic-bezier(.16,1,.3,1) .35s}
+.anim .proj.in{opacity:1;transform:none;filter:none}
+.anim .proj.in .shot{clip-path:inset(0 0 0 0 round 26px)}
+.anim .proj.in .pcat,.anim .proj.in h3,.anim .proj.in p{opacity:1;transform:none}
+.anim .bento .card{opacity:0}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.card.w2{grid-column:span 2}}
+@media(max-width:900px){
+  .menuBtn{display:grid}
+  .tools{margin-inline-start:auto}
+  nav ul{display:none;position:absolute;top:calc(100% + 10px);inset-inline:0;flex-direction:column;gap:2px;padding:10px;border-radius:24px;background:var(--nav);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  nav.open ul{display:flex}
+  nav ul a{padding:14px 18px;font-size:16px}
+  .hero{justify-content:flex-end;padding-bottom:110px}
+  .contact,.row,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .row{gap:10px}
+  .pgrid,.duo,.vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story{grid-template-columns:minmax(0,1fr)}
+  .no-gl .fallback{top:28%;inset-inline-end:50%;translate:50% -50%;width:200px}
+}
+@media(max-width:640px){.bento,.pgrid,.duo,.vals{grid-template-columns:minmax(0,1fr)}.card.w2{grid-column:auto}.mock{display:none}.card{min-height:220px}.ico{position:static;margin-bottom:auto}.statement p{max-width:none}
+  nav>.btn{display:none}.wa-float{width:58px;padding:0;justify-content:center}.wa-float span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><b id="ldn">0</b><span>true solutions</span></div>
+<div id="cur" aria-hidden="true"></div>
+<div class="bgfx" aria-hidden="true"><i></i><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<nav id="nav" aria-label="القائمة الرئيسية" data-ta="a_nav">
+  <a class="logo" href="#home" aria-label="True Solutions">
+    <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path class="lg-hex" d="M20 2 36 11v18L20 38 4 29V11z"/><path class="lg-chk" d="M12 20.5l5.5 5.5L28.5 14" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>true<b>solutions</b></span>
+  </a>
+  <ul id="menu">
+    <li><a href="#home" data-t="n_home">الرئيسية</a></li>
+    <li><a href="#about-us" data-t="n_about">من نحن</a></li>
+    <li><a href="#work" data-t="n_work">أعمالنا</a></li>
+    <li><a href="#services" data-t="n_services">خدماتنا</a></li>
+    <li><a href="#contact" data-t="n_contact">تواصل</a></li>
+  </ul>
+  <div class="tools">
+    <button class="tbtn" id="langBtn" type="button" aria-label="Switch to English" data-ta="a_lang">EN</button>
+    <button class="tbtn" id="modeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري" data-ta="a_mode">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+    <button class="tbtn menuBtn" id="menuBtn" type="button" aria-label="القائمة" data-ta="a_menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <a class="btn pri mag" href="#contact" data-t="cta_start">ابدأ مشروعك</a>
+</nav>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/201064286942" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب" data-ta="a_wa">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+  <span data-t="wa_label">واتساب</span>
+</a>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" data-view="home">
+<header class="hero" id="top">
+  <svg class="fallback" viewBox="0 0 40 40" aria-hidden="true"><path class="lg-hex" d="M20 2 36 11v18L20 38 4 29V11z"/><path class="lg-chk" d="M12 20.5l5.5 5.5L28.5 14" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="in">
+    <p class="tag" data-in data-t="h_tag">شركة برمجيات</p>
+    <h1><span class="ln"><span data-t="h_l1">نبني برمجيات</span></span><span class="ln"><span data-th="h_l2">تُكبّر <em>أعمالك.</em></span></span></h1>
+    <p class="sub" data-in data-t="h_sub">نصمّم ونطوّر المواقع والتطبيقات وأنظمة الإدارة التي تجعل شركتك أسرع وأذكى وأقرب إلى عملائها.</p>
+    <div class="cta" data-in>
+      <a class="btn pri mag" href="#contact"><span data-t="cta_start">ابدأ مشروعك</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn mag" href="#work" data-t="see_work">شاهد أعمالنا</a>
+    </div>
+  </div>
+  <div class="hint" aria-hidden="true"><i></i><span data-t="hint">مرّر لأسفل</span></div>
+</header>
+
+<section class="band statement" id="intro">
+  <div class="wrap"><p id="words" data-t="statement">نحن فريق من المطورين والمصممين نحوّل فكرتك إلى منتج حقيقي يعمل. لا نسلّم كودًا فقط، بل نسلّم حلًا يكبر مع عملك.</p></div>
+</section>
+
+<section class="band solid" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="tag" data-rv data-t="s_tag">خدماتنا</p><h2 class="split" data-th="s_h">كل ما تحتاجه شركتك<br><em>رقميًا</em>، في مكان واحد.</h2></div>
+      <p class="lead" data-rv data-t="s_lead">من الموقع التعريفي حتى نظام إدارة الشركة بالكامل، نبني الحل المناسب لحجمك وميزانيتك.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<section class="band solid" id="latest">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="tag" data-rv data-t="l_tag">أعمالنا</p><h2 class="split" data-th="l_h">أحدث <em>مشروعاتنا</em></h2></div>
+      <a class="btn mag" href="#work" data-rv><span data-t="l_all">كل الأعمال</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="note" data-t="note">أمثلة توضيحية للتصميم، تُستبدل بأعمالكم الحقيقية من لوحة التحكم.</p>
+    <div class="pgrid" id="latestGrid"></div>
+  </div>
+</section>
+
+<section class="band solid" id="process">
+  <div class="wrap">
+    <div class="head"><div><p class="tag" data-rv data-t="p_tag">طريقة عملنا</p><h2 class="split" data-th="p_h">أربع خطوات واضحة<br>من الفكرة حتى الإطلاق.</h2></div></div>
+    <div id="rows"></div>
+  </div>
+</section>
+
+<section class="big solid" aria-label="ابدأ مشروعك" data-ta="cta_start">
+  <h2 class="sr" id="phrase" data-t="phrase">لنبنِ شيئًا عظيمًا معًا</h2>
+  <div class="mqw" aria-hidden="true"><div class="mq" id="mq"></div></div>
+  <a class="orb mag" href="#contact" data-th="orb">تواصل<br>معنا</a>
+</section>
+
+<section class="band solid" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="tag" data-rv data-t="c_tag">تواصل معنا</p>
+      <h2 class="split" data-th="c_h">احكِ لنا عن <em>فكرتك.</em></h2>
+      <p class="lead" data-rv style="margin-top:20px" data-t="c_lead">ابعت تفاصيل مشروعك، وسنرد عليك خلال يوم عمل بخطة مبدئية وتكلفة تقريبية.</p>
+      <ul class="facts">
+        <li><span data-t="f_wa" style="color:var(--mute)">واتساب</span><a class="num" href="https://wa.me/201064286942" target="_blank" rel="noopener">+20 10 6428 6942</a></li>
+        <li><span data-t="f_phone" style="color:var(--mute)">الهاتف</span><a class="num" href="tel:+201012519946">+20 10 1251 9946</a></li>
+        <li><span data-t="f_mail" style="color:var(--mute)">البريد</span><span class="num">[YOUR EMAIL]</span></li>
+        <li><span data-t="f_addr" style="color:var(--mute)">العنوان</span><span data-t="addr">القاهرة، مصر</span></li>
+        <li><span data-t="f_follow" style="color:var(--mute)">تابعنا</span>
+          <span class="socials">
+            <a class="soc fb" href="https://www.facebook.com/profile.php?id=61597048485205" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.25-1.5 1.5-1.5h1.6V4.4A21 21 0 0 0 14.3 4.3c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+            <a class="soc wa" href="https://wa.me/201064286942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm4.5 12.06c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg></a>
+          </span>
+        </li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <label class="f" for="fn"><span data-t="fl_name">الاسم</span><input id="fn" name="name" required autocomplete="name"></label>
+      <label class="f" for="fp"><span data-t="fl_contact">رقم الهاتف أو البريد</span><input id="fp" name="contact" required></label>
+      <label class="f" for="fm"><span data-t="fl_msg">عن مشروعك</span><textarea id="fm" name="msg" required></textarea></label>
+      <button class="btn pri mag" type="submit" style="justify-self:start"><span data-t="send">إرسال الطلب</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</div>
+
+<!-- ================= ABOUT US ================= -->
+<div class="view" data-view="about-us" hidden>
+<header class="band phero">
+  <div class="wrap">
+    <p class="tag" data-rv data-t="a_tag">من نحن</p>
+    <h1 class="split" data-th="a_h">نحوّل الأفكار إلى <em>برمجيات</em><br>تصنع فرقًا.</h1>
+    <p class="lead" data-rv data-t="blurb">True Solutions شركة برمجيات من القاهرة، نقدّم حلولًا برمجية ذكية للشركات: مواقع وتطبيقات وأنظمة إدارة مصمّمة لتنمية أعمالك.</p>
+  </div>
+</header>
+
+<section class="band solid">
+  <div class="wrap story">
+    <h2 class="split" data-th="a_h2">لا نكتب كودًا فقط،<br>نبني <em>شراكة.</em></h2>
+    <div>
+      <p data-rv data-t="a_p1">نؤمن أن أفضل البرمجيات تبدأ بفهم عميق للعمل نفسه. لذلك نبدأ كل مشروع بالاستماع: ما هدفك، ومن عملاؤك، وما الذي يعطّلك اليوم.</p>
+      <p data-rv data-t="a_p2">بعدها نصمّم ونبني على مراحل واضحة، وتتابع التقدم بنفسك. وبعد الإطلاق نبقى معك لنطوّر المنتج كلما كبر عملك.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band solid">
+  <div class="wrap duo">
+    <article class="card" data-rv><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3 data-t="m_t">رسالتنا</h3><p data-t="m_d">أن نجعل التقنية في متناول كل شركة، بحلول عملية تحقق نتائج حقيقية وتُدار بسهولة.</p></article>
+    <article class="card" data-rv><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-t="v_t">رؤيتنا</h3><p data-t="v_d">أن نكون الشريك التقني الأول للشركات الطموحة في المنطقة العربية.</p></article>
+  </div>
+</section>
+
+<section class="band solid">
+  <div class="wrap">
+    <div class="head"><div><p class="tag" data-rv data-t="val_tag">قيمنا</p><h2 class="split" data-th="val_h">المبادئ التي <em>نعمل بها</em></h2></div></div>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="band solid">
+  <div class="wrap story">
+    <div><p class="tag" data-rv data-t="why_tag">لماذا نحن</p><h2 class="split" data-th="why_h">لماذا <em>True Solutions</em>؟</h2></div>
+    <ul class="why" id="why"></ul>
+  </div>
+</section>
+
+<section class="band solid ctab">
+  <div class="wrap">
+    <h2 class="split" data-th="ab_cta">جاهز تبدأ <em>مشروعك؟</em></h2>
+    <div class="cta" data-rv><a class="btn pri mag" href="#contact" data-t="contact_us">تواصل معنا</a><a class="btn mag" href="#work" data-t="see_work">شاهد أعمالنا</a></div>
+  </div>
+</section>
+</div>
+
+<!-- ================= WORK ================= -->
+<div class="view" data-view="work" hidden>
+<header class="band phero">
+  <div class="wrap">
+    <p class="tag" data-rv data-t="l_tag">أعمالنا</p>
+    <h1 class="split" data-th="w_h">مشروعات بنيناها<br>لتُحدث <em>فرقًا.</em></h1>
+    <p class="lead" data-rv data-t="w_lead">مواقع وتطبيقات وأنظمة إدارة لعملاء في مجالات مختلفة. اختر المجال لتصفية المشروعات.</p>
+  </div>
+</header>
+
+<section class="band solid" style="padding-top:0">
+  <div class="wrap">
+    <div class="flt" id="flt" role="group" aria-label="تصفية المشروعات" data-ta="a_flt" data-rv></div>
+    <p class="note" data-t="note">أمثلة توضيحية للتصميم، تُستبدل بأعمالكم الحقيقية من لوحة التحكم.</p>
+    <div class="pgrid" id="workGrid"></div>
+  </div>
+</section>
+
+<section class="band solid ctab">
+  <div class="wrap">
+    <h2 class="split" data-th="w_cta">مشروعك هو <em>التالي.</em></h2>
+    <div class="cta" data-rv><a class="btn pri mag" href="#contact" data-t="cta_start">ابدأ مشروعك</a><a class="btn mag" href="#about-us" data-t="know_us">تعرّف علينا</a></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <a class="logo" href="#home" aria-label="True Solutions"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path class="lg-hex" d="M20 2 36 11v18L20 38 4 29V11z"/><path class="lg-chk" d="M12 20.5l5.5 5.5L28.5 14" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>true<b>solutions</b></span></a>
+      <p class="blurb" data-t="blurb">True Solutions شركة برمجيات من القاهرة، نقدّم حلولًا برمجية ذكية للشركات: مواقع وتطبيقات وأنظمة إدارة مصمّمة لتنمية أعمالك.</p>
+      <div class="socials">
+        <a class="soc fb" href="https://www.facebook.com/profile.php?id=61597048485205" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.25-1.5 1.5-1.5h1.6V4.4A21 21 0 0 0 14.3 4.3c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+        <a class="soc wa" href="https://wa.me/201064286942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm4.5 12.06c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4 data-t="ft_pages">الصفحات</h4>
+      <ul class="flinks"><li><a href="#home" data-t="n_home">الرئيسية</a></li><li><a href="#about-us" data-t="n_about">من نحن</a></li><li><a href="#work" data-t="n_work">أعمالنا</a></li><li><a href="#services" data-t="n_services">خدماتنا</a></li></ul>
+    </div>
+    <div>
+      <h4 data-t="ft_contact">تواصل معنا</h4>
+      <ul class="flinks">
+        <li><a class="num" href="https://wa.me/201064286942" target="_blank" rel="noopener">+20 10 6428 6942</a></li>
+        <li><a class="num" href="tel:+201012519946">+20 10 1251 9946</a></li>
+        <li><span class="num">[YOUR EMAIL]</span></li>
+        <li data-t="addr">القاهرة، مصر</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot"><span data-t="rights">© 2026 True Solutions — جميع الحقوق محفوظة.</span><span data-t="made">صُنع بشغف في القاهرة</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer:fine)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const G = window.gsap && window.ScrollTrigger ? window.gsap : null;
+const animate = !!G && !reduce;
+const root = document.documentElement;
+root.classList.add(animate ? 'anim' : 'no-anim');
+if (fine) root.classList.add('fine');
+if (G) G.registerPlugin(ScrollTrigger);
+
+/* ---------- saved preferences (localStorage, else window.name) ---------- */
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); if (v != null) return v; } catch (e) {} try { return JSON.parse(window.name || '{}')[k] ?? null; } catch (e) { return null; } },
+  set(k, v) {
+    try { localStorage.setItem(k, v); return; } catch (e) {}
+    let o = {}; try { o = JSON.parse(window.name || '{}') || {}; } catch (e) {}
+    o[k] = v; try { window.name = JSON.stringify(o); } catch (e) {}
+  },
+};
+const lang = root.lang === 'en' ? 'en' : 'ar', EN_ = lang === 'en', LI = EN_ ? 1 : 0;
+const pick = pair => pair[LI];
+const skipLoader = store.get('ts-skip') === '1';
+if (skipLoader) { store.set('ts-skip', '0'); root.classList.add('skip'); }
+
+/* ---------- English copy for the fixed text (Arabic lives in the HTML) ---------- */
+const EN = {
+  n_home: 'Home', n_about: 'About', n_work: 'Work', n_services: 'Services', n_contact: 'Contact',
+  cta_start: 'Start a project', see_work: 'See our work', contact_us: 'Contact us', know_us: 'Get to know us',
+  h_tag: 'Software company', h_l1: 'We build software', h_l2: 'that grows <em>your business.</em>',
+  h_sub: 'We design and develop websites, apps and management systems that make your company faster, smarter and closer to its customers.',
+  hint: 'Scroll down',
+  statement: 'We are a team of developers and designers who turn your idea into a real product that works. We don\'t just deliver code; we deliver a solution that grows with your business.',
+  s_tag: 'Our services', s_h: 'Everything your business needs<br><em>digitally</em>, in one place.',
+  s_lead: 'From a company website to a full management system, we build the right solution for your size and budget.',
+  l_tag: 'Our work', l_h: 'Our latest <em>projects</em>', l_all: 'All work',
+  note: 'Illustrative design samples, to be replaced with your real projects from the dashboard.',
+  p_tag: 'How we work', p_h: 'Four clear steps<br>from idea to launch.',
+  phrase: 'Let\'s build something great together', orb: 'Get in<br>touch',
+  c_tag: 'Contact us', c_h: 'Tell us about <em>your idea.</em>',
+  c_lead: 'Send us your project details and we\'ll reply within one business day with an initial plan and an estimated cost.',
+  f_wa: 'WhatsApp', f_phone: 'Phone', f_mail: 'Email', f_addr: 'Address', f_follow: 'Follow us', addr: 'Cairo, Egypt',
+  fl_name: 'Name', fl_contact: 'Phone or email', fl_msg: 'About your project', send: 'Send request',
+  a_tag: 'About us', a_h: 'We turn ideas into <em>software</em><br>that makes a difference.',
+  blurb: 'True Solutions is a Cairo-based software company building smart software for businesses: websites, apps and management systems designed to grow your business.',
+  a_h2: 'We don\'t just write code,<br>we build <em>partnerships.</em>',
+  a_p1: 'We believe great software starts with a deep understanding of the business itself. So every project starts with listening: your goal, your customers, and what is holding you back today.',
+  a_p2: 'Then we design and build in clear stages, and you follow the progress yourself. After launch we stay with you to grow the product as your business grows.',
+  m_t: 'Our mission', m_d: 'To make technology accessible to every business, with practical solutions that deliver real results and are easy to run.',
+  v_t: 'Our vision', v_d: 'To be the go-to technology partner for ambitious businesses across the Arab world.',
+  val_tag: 'Our values', val_h: 'The principles <em>we work by</em>',
+  why_tag: 'Why us', why_h: 'Why <em>True Solutions</em>?', ab_cta: 'Ready to start <em>your project?</em>',
+  w_h: 'Projects we built<br>to make <em>a difference.</em>',
+  w_lead: 'Websites, apps and management systems for clients in different fields. Pick a field to filter the projects.',
+  w_cta: 'Your project <em>is next.</em>',
+  ft_pages: 'Pages', ft_contact: 'Contact us', rights: '© 2026 True Solutions. All rights reserved.', made: 'Made with passion in Cairo',
+  wa_label: 'WhatsApp',
+  a_nav: 'Main menu', a_lang: 'التبديل إلى العربية', a_mode: 'Toggle dark and light mode', a_menu: 'Menu', a_wa: 'Chat with us on WhatsApp', a_flt: 'Filter projects',
+};
+if (EN_) {
+  $$('[data-t]').forEach(el => { const v = EN[el.dataset.t]; if (v != null) el.textContent = v; });
+  $$('[data-th]').forEach(el => { const v = EN[el.dataset.th]; if (v != null) el.innerHTML = v; });
+  $$('[data-ta]').forEach(el => { const v = EN[el.dataset.ta]; if (v != null) el.setAttribute('aria-label', v); });
+  $('#langBtn').textContent = 'ع';
+}
+const waText = pick(['مرحبًا True Solutions، أريد الاستفسار عن مشروع', 'Hi True Solutions, I\'d like to ask about a project']);
+$('#waFloat').href = 'https://wa.me/201064286942?text=' + encodeURIComponent(waText);
+
+/* ---------- content lists: [Arabic, English] ---------- */
+const ic = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const services = [
+  { t: ['تطوير المواقع', 'Web development'], d: ['مواقع ومنصات سريعة، متوافقة مع محركات البحث، بلوحة تحكم سهلة تديرها بنفسك.', 'Fast websites and platforms, search-engine friendly, with an easy dashboard you run yourself.'], i: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>', w: 1, mock: 'ui' },
+  { t: ['تطبيقات الموبايل', 'Mobile apps'], d: ['تطبيقات أندرويد وiOS بتجربة سلسة وأداء عالٍ.', 'Android and iOS apps with a smooth experience and high performance.'], i: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>' },
+  { t: ['أنظمة الإدارة', 'Management systems'], d: ['ERP وCRM مخصّصة للمبيعات والمخزون والعملاء.', 'Custom ERP and CRM for sales, inventory and customers.'], i: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
+  { t: ['المتاجر الإلكترونية', 'E-commerce'], d: ['متاجر متكاملة مع الدفع والشحن والتقارير.', 'Complete stores with payments, shipping and reports.'], i: '<path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>' },
+  { t: ['تصميم الواجهات', 'UI/UX design'], d: ['UI/UX يحوّل الزائر إلى عميل.', 'Interfaces that turn visitors into customers.'], i: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>' },
+  { t: ['الاستضافة والدعم الفني', 'Hosting and support'], d: ['نرفع مشروعك ونراقبه ونطوّره باستمرار بعد الإطلاق، حتى ينمو بدون توقف.', 'We deploy, monitor and keep improving your project after launch, so it keeps growing.'], i: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>', w: 1, mock: 'code' },
+];
+const projects = [
+  { t: ['منصة حجوزات عيادات', 'Clinic booking platform'], d: ['حجز مواعيد أونلاين مع لوحة تحكم للأطباء.', 'Online appointments with a dashboard for doctors.'], c: 'sys', g: 'linear-gradient(140deg,#2b1fb8,#6d5efc 55%,#7fe7ff)' },
+  { t: ['متجر أزياء إلكتروني', 'Fashion online store'], d: ['متجر كامل بالدفع الإلكتروني وتتبّع الشحنات.', 'A full store with online payments and shipment tracking.'], c: 'store', g: 'linear-gradient(140deg,#0b3b52,#118ab2 50%,#7fe7ff)' },
+  { t: ['تطبيق توصيل طلبات', 'Delivery app'], d: ['تتبّع المندوب على الخريطة وإشعارات لحظية.', 'Live courier tracking on the map with instant notifications.'], c: 'app', g: 'linear-gradient(140deg,#3b1a6e,#8b5cf6 50%,#e0d7ff)' },
+  { t: ['لوحة تحكم مبيعات', 'Sales dashboard'], d: ['تقارير لحظية للمبيعات والمخزون لعدة فروع.', 'Live sales and inventory reports across branches.'], c: 'sys', g: 'linear-gradient(140deg,#16161f,#3a3a55 50%,#6d5efc)' },
+  { t: ['موقع شركة عقارات', 'Real estate website'], d: ['عرض الوحدات مع بحث متقدم وحجز موعد معاينة.', 'Property listings with advanced search and viewing bookings.'], c: 'web', g: 'linear-gradient(140deg,#0e2a47,#2563eb 55%,#93c5fd)' },
+  { t: ['تطبيق طلبات مطعم', 'Restaurant ordering app'], d: ['قائمة طعام تفاعلية وطلب ودفع من الموبايل.', 'An interactive menu with ordering and payment from the phone.'], c: 'app', g: 'linear-gradient(140deg,#1e1b4b,#7c3aed 50%,#7fe7ff)' },
+];
+const cats = { all: ['الكل', 'All'], web: ['مواقع', 'Websites'], app: ['تطبيقات', 'Apps'], sys: ['أنظمة إدارة', 'Systems'], store: ['متاجر إلكترونية', 'Online stores'] };
+const values = [
+  [['الوضوح', 'Clarity'], ['لا مفاجآت في التكلفة أو المواعيد. تعرف كل شيء من البداية.', 'No surprises in cost or timing. You know everything from day one.'], '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>'],
+  [['الجودة', 'Quality'], ['كود نظيف ومُختبر، يسهل تطويره وصيانته مع الوقت.', 'Clean, tested code that is easy to extend and maintain.'], '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>'],
+  [['السرعة', 'Speed'], ['نسلّم على مراحل قصيرة، لترى النتائج مبكرًا.', 'We deliver in short stages, so you see results early.'], '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
+  [['الشراكة', 'Partnership'], ['نجاح مشروعك هو المقياس الحقيقي لنجاحنا.', 'Your project\'s success is the real measure of ours.'], '<path d="M7 11l3-3 4 4 3-3 4 4M3 11l4-4"/><path d="M3 15h18"/>'],
+];
+const whys = [
+  ['لوحة تحكم سهلة تدير منها محتوى موقعك بنفسك', 'An easy dashboard to manage your content yourself'],
+  ['تصميم يعمل على كل الشاشات ومتوافق مع محركات البحث', 'Design that works on every screen and is search-engine friendly'],
+  ['ملكية كاملة للكود والبيانات', 'Full ownership of your code and data'],
+  ['دعم فني ومتابعة بعد الإطلاق', 'Technical support and follow-up after launch'],
+  ['تواصل مباشر مع فريق التطوير طوال المشروع', 'Direct contact with the development team throughout'],
+];
+const steps = [
+  [['نفهم فكرتك', 'We understand your idea'], ['جلسة نناقش فيها هدفك وجمهورك، ونخرج بخطة واضحة ونطاق عمل محدد.', 'A session about your goal and audience, ending with a clear plan and scope.']],
+  [['نصمّم التجربة', 'We design the experience'], ['نرسم شكل المنتج ونتفق عليه معك قبل كتابة أي سطر كود.', 'We shape the product with you before a single line of code.']],
+  [['نبني ونختبر', 'We build and test'], ['نطوّر على مراحل قصيرة، وتشاهد التقدم بنفسك كل أسبوع.', 'We develop in short stages, and you see the progress every week.']],
+  [['نُطلق وندعم', 'We launch and support'], ['نرفع المشروع ونتابعه بعد الإطلاق لضمان استقراره ونموه.', 'We launch and keep watching to make sure it stays stable and grows.']],
+];
+const stepNames = [['الخطوة الأولى', 'Step one'], ['الخطوة الثانية', 'Step two'], ['الخطوة الثالثة', 'Step three'], ['الخطوة الرابعة', 'Step four']];
+const mocks = {
+  ui: '<div class="mock" aria-hidden="true"><span></span><span></span><span></span><span></span></div>',
+  code: '<div class="mock code" aria-hidden="true"><u>$</u> npm run test\n<b>✓</b> all tests passed\n<u>$</u> deploy --prod\n<b>✓</b> live — online</div>',
+};
+$('#bento').innerHTML = services.map(s => `<article class="card${s.w ? ' w2' : ''}">${s.mock ? mocks[s.mock] : ''}<div class="ico">${ic(s.i)}</div><h3>${pick(s.t)}</h3><p>${pick(s.d)}</p></article>`).join('')
+  + `<article class="card go"><h3>${pick(['عندك فكرة مختلفة؟', 'Got a different idea?'])}</h3><p>${pick(['نحب المشروعات غير التقليدية. احكِ لنا عنها.', 'We love unusual projects. Tell us about yours.'])}</p><a class="btn mag" href="#contact">${pick(['لنتحدث', 'Let\'s talk'])}</a></article>`;
+const projCard = p => `<article class="proj" data-cat="${p.c}"><div class="shot" style="background:${p.g}"><span></span><span></span><span></span><span></span></div><small class="pcat">${pick(cats[p.c])}</small><h3>${pick(p.t)}</h3><p>${pick(p.d)}</p></article>`;
+$('#latestGrid').innerHTML = projects.slice(0, 3).map(projCard).join('');
+$('#workGrid').innerHTML = projects.map(projCard).join('');
+$('#flt').innerHTML = Object.entries(cats).map(([k, v], i) => `<button type="button" data-c="${k}" aria-pressed="${i === 0}">${pick(v)}</button>`).join('');
+$('#vals').innerHTML = values.map(v => `<article class="card" data-rv><div class="ico">${ic(v[2])}</div><h3>${pick(v[0])}</h3><p>${pick(v[1])}</p></article>`).join('');
+$('#why').innerHTML = whys.map(w => `<li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 8"/></svg>${pick(w)}</li>`).join('');
+$('#rows').innerHTML = steps.map((s, i) => `<div class="row"><h3><small>${pick(stepNames[i])}</small>${pick(s[0])}</h3><p>${pick(s[1])}</p></div>`).join('');
+const hexMark = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="none" stroke="#6d5efc" stroke-width="2"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#7fe7ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const phrase = $('#phrase').textContent;
+const half = `<span>${phrase}</span>${hexMark}<span>${phrase}</span>${hexMark}`;
+$('#mq').innerHTML = half + half;
+
+/* split a heading into word masks, keeping <em> and <br> intact */
+function splitWords(el) {
+  const words = [];
+  const wrap = inner => { const o = document.createElement('span'); o.className = 'wm'; o.appendChild(inner); words.push(inner); return o; };
+  [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const s = document.createElement('span'); s.textContent = part; frag.appendChild(wrap(s));
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeName === 'EM') {
+      const s = document.createElement('span'), o = wrap(s); n.replaceWith(o); s.appendChild(n);
+    }
+  });
+  return words;
+}
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (animate && window.Lenis) {
+  lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  G.ticker.add(t => lenis.raf(t * 1000));
+  G.ticker.lagSmoothing(0);
+}
+
+/* ---------- language, mode, mobile menu ---------- */
+$('#langBtn').addEventListener('click', () => {
+  store.set('ts-lang', EN_ ? 'ar' : 'en');
+  store.set('ts-skip', '1');
+  location.reload();
+});
+$('#modeBtn').addEventListener('click', () => {
+  const apply = () => {
+    const next = root.dataset.mode === 'light' ? 'dark' : 'light';
+    root.dataset.mode = next;
+    store.set('ts-mode', next);
+    dispatchEvent(new Event('modechange'));
+  };
+  if (document.startViewTransition && !reduce) document.startViewTransition(apply); else apply();
+});
+const nav = $('#nav'), menuBtn = $('#menuBtn');
+const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+/* ---------- pages: #home, #about-us, #work (section ids like #contact open their page) ---------- */
+const viewEls = Object.fromEntries($$('.view').map(v => [v.dataset.view, v]));
+const titles = {
+  home: pick(['True Solutions — شركة برمجيات', 'True Solutions — Software company']),
+  'about-us': pick(['من نحن — True Solutions', 'About us — True Solutions']),
+  work: pick(['أعمالنا — True Solutions', 'Our work — True Solutions']),
+};
+let currentView = null;
+function scrollToY(target, instant) {
+  if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : -10, immediate: instant, force: true });
+  else if (target === 0) window.scrollTo({ top: 0, behavior: instant || reduce ? 'auto' : 'smooth' });
+  else target.scrollIntoView({ behavior: instant || reduce ? 'auto' : 'smooth' });
+}
+function go(hash) {
+  const name = (hash || '').replace('#', '');
+  let view = 'home', target = null;
+  if (viewEls[name]) view = name;
+  else if (name) {
+    const el = document.getElementById(name), owner = el && el.closest('.view');
+    if (owner) { view = owner.dataset.view; target = el; }
+  }
+  const changed = view !== currentView, first = currentView === null;
+  if (changed) {
+    Object.entries(viewEls).forEach(([k, v]) => { v.hidden = k !== view; });
+    currentView = view;
+    document.title = titles[view];
+    scrollToY(0, true);
+    if (G) ScrollTrigger.refresh();
+    if (animate && !first) G.fromTo(viewEls[view], { opacity: 0 }, { opacity: 1, duration: .7, ease: 'power2.out', clearProps: 'opacity' });
+  }
+  $$('nav ul a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (target ? name : view)));
+  setMenu(false);
+  if (target) setTimeout(() => scrollToY(target, changed), 40);
+  else if (!changed) scrollToY(0, false);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault();
+  const h = a.getAttribute('href');
+  if (location.hash !== h) history.pushState(null, '', h);
+  go(h);
+});
+addEventListener('popstate', () => go(location.hash));
+addEventListener('hashchange', () => go(location.hash));
+
+/* ---------- work page filter ---------- */
+$('#flt').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#flt button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $$('#workGrid .proj').forEach(p => {
+    const show = b.dataset.c === 'all' || p.dataset.cat === b.dataset.c;
+    p.hidden = !show;
+    p.classList.remove('in'); // replay the reveal for the cards that stay
+  });
+  if (G) ScrollTrigger.refresh();
+});
+
+/* ---------- nav hide on scroll down ---------- */
+let lastY = 0;
+addEventListener('scroll', () => { const y = scrollY; nav.classList.toggle('hide', y > lastY && y > 300 && !nav.classList.contains('open')); lastY = y; }, { passive: true });
+
+/* ---------- cursor, magnetic buttons, spotlight ---------- */
+if (fine && !reduce) {
+  const cur = $('#cur');
+  const mx = G ? G.quickTo(cur, 'x', { duration: .35, ease: 'power3' }) : v => cur.style.left = v + 'px';
+  const my = G ? G.quickTo(cur, 'y', { duration: .35, ease: 'power3' }) : v => cur.style.top = v + 'px';
+  addEventListener('pointermove', e => { mx(e.clientX); my(e.clientY); }, { passive: true });
+  $$('a,button').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+  if (G) $$('.mag').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); G.to(el, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4, ease: 'power3.out' }); });
+    el.addEventListener('pointerleave', () => G.to(el, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
+  });
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+}
+
+/* ---------- statement words ---------- */
+const wp = $('#words');
+const keys = pick([['منتج', 'حقيقي', 'يكبر', 'عملك.'], ['real', 'product', 'grows', 'business.']]);
+wp.innerHTML = wp.textContent.trim().split(/\s+/).map(w => `<span class="w${keys.includes(w) ? ' k' : ''}">${w}</span>`).join(' ');
+
+/* ---------- 3D logo state (animated by GSAP, drawn by Three) ---------- */
+const L = { x: 0, y: 0, z: 0, s: 1, ry: 0, rx: 0 };
+
+/* ---------- GSAP scenes ---------- */
+if (animate) {
+  // loader (skipped right after a language switch) + hero intro
+  const intro = G.timeline();
+  if (!skipLoader) {
+    const n = { v: 0 }, ldn = $('#ldn');
+    intro.to(n, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { ldn.textContent = Math.round(n.v); } })
+      .to('#loader', { yPercent: -100, duration: 1, ease: 'expo.inOut' });
+  }
+  intro.from('.hero .ln>span', { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: .12 }, skipLoader ? 0 : '-=.45')
+    .from('.hero [data-in]', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', stagger: .1 }, '-=.9')
+    .from(L, { s: .001, ry: -Math.PI * 2, duration: 2, ease: 'expo.out' }, '-=1.4')
+    .from('nav', { y: -100, opacity: 0, duration: 1, ease: 'expo.out' }, '-=1.6')
+    .from('.wa-float', { scale: 0, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, '-=.6')
+    .set('#loader', { display: 'none' });
+
+  // 3D logo travels with scroll
+  G.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', endTrigger: '#intro', end: 'bottom top', scrub: 1.3 } })
+    .to(L, { ry: Math.PI * 2, rx: .5, y: -.6, s: 1.15, ease: 'none' })
+    .to(L, { ry: Math.PI * 3.2, rx: -.3, y: 4.5, z: -3, s: .5, ease: 'none' });
+  G.to('.bgfx', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // statement words light up
+  G.to('.statement .w', { opacity: 1, stagger: .06, ease: 'none', scrollTrigger: { trigger: '#intro', start: 'top 70%', end: 'bottom 55%', scrub: true } });
+
+  // Every reveal plays on the way down and rewinds on the way back up,
+  // so elements are hidden until they scroll into view, every time.
+  const once = (trigger, start = 'top 88%') => ({ trigger, start, toggleActions: 'play none none reverse' });
+
+  // headings: each word slides up out of its own mask
+  $$('.split').forEach(h => {
+    const words = splitWords(h);
+    G.set(h, { visibility: 'visible' });
+    G.fromTo(words, { yPercent: 120, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: once(h) });
+  });
+
+  // labels, paragraphs: fade up out of a blur
+  $$('[data-rv]').forEach(el => G.to(el, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, ease: 'expo.out', scrollTrigger: once(el) }));
+
+  // service cards: tip up in 3D, one after another
+  G.set('.bento .card', { y: 110, rotationX: -18, scale: .94, transformOrigin: '50% 100%' });
+  ScrollTrigger.batch('.bento .card', {
+    start: 'top 92%',
+    onEnter: b => G.to(b, { opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 1.2, ease: 'expo.out', stagger: .12, overwrite: true }),
+    onLeaveBack: b => G.to(b, { opacity: 0, y: 110, rotationX: -18, scale: .94, duration: .6, ease: 'power2.in', overwrite: true }),
+  });
+
+  // process: line draws, then title and text rise
+  $$('.row').forEach(r => {
+    G.timeline({ scrollTrigger: once(r, 'top 86%') })
+      .fromTo(r, { '--sx': 0 }, { '--sx': 1, duration: 1.2, ease: 'expo.inOut' })
+      .from(r.children, { y: 50, opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'expo.out', stagger: .12 }, '-=.8');
+  });
+
+  // projects: each card opens from a smaller window when it comes on screen
+  const cards = $$('.proj');
+  G.ticker.add(() => cards.forEach(c => {
+    const r = c.getBoundingClientRect();
+    const onScreen = r.top < innerHeight * .88 && r.bottom > innerHeight * .1 && r.right > innerWidth * .06 && r.left < innerWidth * .94;
+    c.classList.toggle('in', onScreen);
+  }));
+
+  // closing band: marquee slides in, the round button spins in
+  G.fromTo('.mqw', { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: once('.big', 'top 80%') });
+  G.fromTo('.orb', { opacity: 0, scale: 0, rotate: -160 }, { opacity: 1, scale: 1, rotate: 0, duration: 1.3, ease: 'back.out(1.6)', scrollTrigger: once('.orb', 'top 92%') });
+
+  // contact: details and fields arrive one by one
+  G.fromTo('.facts li', { opacity: 0, x: EN_ ? -60 : 60 }, { opacity: 1, x: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: once('.facts') });
+  G.fromTo('#form .f, #form .btn', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: once('#form') });
+  G.fromTo('.fgrid>*, .fbot', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .12, scrollTrigger: once('footer', 'top 92%') });
+
+  // marquee speeds up with scroll velocity
+  const mq = $('.mq');
+  ScrollTrigger.create({ trigger: '.big', start: 'top bottom', end: 'bottom top', onUpdate: self => { mq.style.animationDuration = Math.max(8, 30 - Math.abs(self.getVelocity()) / 120) + 's'; } });
+}
+
+/* ---------- form (demo) ---------- */
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#msg');
+  const empty = [...f.querySelectorAll('[required]')].find(i => !i.value.trim());
+  if (empty) { msg.style.color = '#e5484d'; msg.textContent = pick(['من فضلك املأ كل الحقول.', 'Please fill in all fields.']); empty.focus(); return; }
+  msg.style.color = ''; msg.textContent = pick(['نسخة تجريبية: في الموقع الحقيقي سيصلنا طلبك مباشرة.', 'Demo version: on the live site your request will reach us directly.']);
+  f.reset();
+});
+
+/* ---------- Three.js chrome logo ---------- */
+function hero3d() {
+  if (!window.THREE) { root.classList.add('no-gl'); return; }
+  const T = THREE, cv = $('#gl');
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); }
+  catch (err) { root.classList.add('no-gl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(38, 1, .1, 100); cam.position.set(0, 0, 10);
+
+  // studio environment for chrome reflections
+  const pm = new T.PMREMGenerator(renderer), env = new T.Scene();
+  const panel = (c, w, h, p) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(p[0], p[1], p[2]); m.lookAt(0, 0, 0); env.add(m); };
+  panel(0xffffff, 12, 1.6, [0, 6, 3]); panel(0x6d5efc, 7, 9, [-7, 0, 1]); panel(0x7fe7ff, 4, 7, [7, 1, 2]);
+  panel(0xffffff, 3, 3, [3, -1, 8]); panel(0x1b1260, 16, 16, [0, -7, 0]); panel(0x8b7dff, 5, 2, [-2, 3, 7]);
+  scene.environment = pm.fromScene(env, .03).texture;
+  const glow = new T.PointLight(0x7fe7ff, 2, 20); glow.position.set(4, -3, 5); scene.add(glow);
+
+  const group = new T.Group(); scene.add(group);
+  const logo = new T.Group(); group.add(logo);
+  const hex = r => { const s = new T.Shape(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; i ? s.lineTo(Math.cos(a) * r, Math.sin(a) * r) : s.moveTo(Math.cos(a) * r, Math.sin(a) * r); } s.closePath(); return s; };
+  const hg = new T.ExtrudeGeometry(hex(1.75), { depth: .5, bevelEnabled: true, bevelThickness: .18, bevelSize: .16, bevelSegments: 8 }); hg.center();
+  logo.add(new T.Mesh(hg, new T.MeshPhysicalMaterial({ color: 0xf2f2ff, metalness: 1, roughness: .14, clearcoat: 1, clearcoatRoughness: .08 })));
+  const checkMat = new T.MeshPhysicalMaterial({ color: 0x6d5efc, emissive: 0x3a2bd6, emissiveIntensity: .7, metalness: .4, roughness: .2, clearcoat: 1 });
+  const arm = (len, x, y, ang) => { const m = new T.Mesh(new T.BoxGeometry(len, .36, .3), checkMat); m.position.set(x, y, .46); m.rotation.z = ang; logo.add(m); };
+  arm(.88, -.47, -.17, -Math.PI / 4); arm(1.52, .27, .03, Math.PI / 4);
+
+  const ringA = new T.LineSegments(new T.EdgesGeometry(new T.ShapeGeometry(hex(2.7))), new T.LineBasicMaterial({ color: 0x7fe7ff, transparent: true, opacity: .7 }));
+  const ringB = new T.LineSegments(new T.EdgesGeometry(new T.ShapeGeometry(hex(3.5))), new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .18 }));
+  group.add(ringA, ringB);
+
+  const chrome = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .1, clearcoat: 1 });
+  const orbs = [];
+  for (let i = 0; i < 6; i++) {
+    const m = new T.Mesh(i % 2 ? new T.SphereGeometry(.16 + i * .02, 32, 16) : new T.OctahedronGeometry(.22), i % 3 === 2 ? checkMat : chrome);
+    m.userData = { a: i / 6 * Math.PI * 2, r: 3 + (i % 3) * .5, sp: .25 + i * .05, y: (i % 2 - .5) * 1.6 };
+    group.add(m); orbs.push(m);
+  }
+  const N = 900, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N * 3; i += 3) { pos[i] = (Math.random() - .5) * 34; pos[i + 1] = (Math.random() - .5) * 22; pos[i + 2] = (Math.random() - .5) * 16 - 4; }
+  const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3));
+  const dust = new T.Points(pg, new T.PointsMaterial({ color: 0xbfc8ff, size: .035, transparent: true, opacity: .65 }));
+  scene.add(dust);
+
+  // daylight mode: darker rings and dust so they read on the pale ground
+  const applyMode = () => {
+    const light = root.dataset.mode === 'light';
+    ringA.material.color.set(light ? 0x0a86a6 : 0x7fe7ff);
+    ringB.material.color.set(light ? 0x3b2fb0 : 0xffffff); ringB.material.opacity = light ? .28 : .18;
+    dust.material.color.set(light ? 0x6d5efc : 0xbfc8ff); dust.material.opacity = light ? .45 : .65;
+  };
+  applyMode();
+
+  const side = root.dir === 'rtl' ? -1 : 1; // logo sits opposite the headline
+  let W = 1, H = 1, wide = true;
+  const size = () => { W = innerWidth; H = innerHeight; wide = W > 900; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
+  addEventListener('resize', size); size();
+
+  let px = 0, py = 0, tx = 0, ty = 0, active = true;
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+  const seen = new Set();
+  const stageIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); active = seen.size > 0; cv.style.visibility = active ? 'visible' : 'hidden'; });
+  [$('.hero'), $('#intro')].forEach(el => stageIO.observe(el));
+
+  const clock = new T.Clock();
+  function frame() {
+    const t = reduce ? 0 : clock.getElapsedTime();
+    px += (tx - px) * .05; py += (ty - py) * .05;
+    const baseX = wide ? side * (W / H) * 1.85 : 0, baseY = wide ? 0 : 1.7, baseS = wide ? 1 : .62;
+    group.position.set(baseX + L.x, baseY + L.y, L.z);
+    const s = baseS * L.s; group.scale.set(s, s, s);
+    logo.rotation.y = L.ry + t * .35 + px * .9;
+    logo.rotation.x = L.rx + Math.sin(t * .7) * .1 + py * .5;
+    logo.position.y = Math.sin(t * 1.1) * .12;
+    ringA.rotation.set(1 + py * .3, px * .3, -t * .3);
+    ringB.rotation.set(.6, .4 + px * .4, t * .15);
+    orbs.forEach(o => { const u = o.userData, a = u.a + t * u.sp; o.position.set(Math.cos(a) * u.r, u.y + Math.sin(t + u.a) * .35, Math.sin(a) * u.r * .6); o.rotation.x = o.rotation.y = t * u.sp * 2; });
+    dust.rotation.y = t * .015 + px * .08; dust.rotation.x = py * .05;
+    renderer.render(scene, cam);
+  }
+  addEventListener('modechange', () => { applyMode(); if (reduce) frame(); });
+  if (reduce) { frame(); addEventListener('resize', frame); return; }
+  (function loop() { requestAnimationFrame(loop); if (active) frame(); })();
+}
+hero3d();
+go(location.hash);
+}
+</script>
+</body>
+</html>

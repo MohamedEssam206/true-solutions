@@ -1,0 +1,53 @@
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: var(--glow-opacity);
+}
+
+.fx i:nth-child(1) {
+  top: 5vh;
+  inset-inline-end: -10vw;
+  width: 46vw;
+  height: 46vw;
+  background: #4733e8;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.fx i:nth-child(2) {
+  top: 45vh;
+  inset-inline-end: 18vw;
+  width: 30vw;
+  height: 30vw;
+  background: #1aa9d6;
+  opacity: calc(var(--glow-opacity) * 0.65);
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+
+.fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask: radial-gradient(ellipse 70% 60% at 40% 40%, #000 20%, transparent 75%);
+}
+
+:global([dir="ltr"]) .fx::after {
+  mask: radial-gradient(ellipse 70% 60% at 60% 40%, #000 20%, transparent 75%);
+}
+
+@keyframes drift {
+  to {
+    transform: translate(8vw, 6vh) scale(1.15);
+  }
+}

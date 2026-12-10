@@ -1,0 +1,57 @@
+# Changelog
+
+## 2026-12-09
+
+### Feature
+
+* New Next.js 16 static website for True Solutions with Home, About us and Work pages.
+* Arabic (RTL) and English (LTR) versions of every page with a language switch that keeps the current page and remembers the choice.
+* Night / day mode toggle, remembered between visits and applied before first paint (no flash).
+* Chrome 3D logo (Three.js) in the hero that follows the pointer and travels with the scroll; flat logo fallback without WebGL.
+* Scroll animations: word-by-word headings, fade-up reveals, 3D service cards, drawn process lines, project cards opening on scroll; all rewind when scrolling back up.
+* Contact details with icons: WhatsApp number, "Call us" phone link, email, address (Cairo, Egypt) and Facebook page icon; floating WhatsApp button with a pre-filled greeting.
+* Contact form that delivers requests to truesolutions.support@gmail.com through FormSubmit, with validation, length limits and a spam trap.
+* Work page with category filter; home page shows the three latest projects.
+* Footer with a short company profile, page links and contact details.
+
+### Fix
+
+* Contact form no longer stays stuck on "sending" when the mail service doesn't answer: it gives up after 15 seconds, shows an error with the WhatsApp alternative and keeps what the visitor typed.
+
+### Feature
+
+* Contact form backend: `POST /api/contact` validates requests on the server and emails them to truesolutions.support@gmail.com through Gmail SMTP (Nodemailer + Google App Password). Reply-to is the visitor when they leave an email.
+* Spam and abuse protection on the form: hidden trap field, 5 requests per 10 minutes per visitor, requests from other websites refused, 10 KB body limit.
+* Basic security headers on every page (nosniff, frame denial, referrer and permissions policies).
+
+### Refactor
+
+* Removed the FormSubmit integration (the service did not answer) and the static-export setting; the site now runs on a Node.js host (Vercel recommended). Shared validation rules live in `src/lib/contactForm.ts`, server-only code in `src/server/`.
+
+## 2026-12-10
+
+### Feature
+
+* Free-consultation popup: appears 6 seconds after the intro, once per visit and not again for 7 days after it is closed; books through WhatsApp (pre-filled message) or opens the contact form. Built on the native `<dialog>` (keyboard and screen-reader friendly); smooth scrolling pauses while it is open.
+* A page for every service at `/ar|en/services/<slug>/` (6 services × 2 languages, pre-rendered): intro, deliverables, technologies, tabs to the other services, call to action.
+* "Services" in the navbar is now a dropdown listing every service page (expandable group in the mobile menu).
+* "Technologies" section on the home page: React, Next.js, React Native, Node.js, NestJS, Laravel, AWS Cloud, DevOps (CI/CD).
+* Home service cards link to their pages.
+
+### Improvement
+
+* Hero line and site description now mention Saudi Arabia, the UAE and the Gulf.
+* "Hosting & support" service became "AWS Cloud & DevOps".
+
+### Feature
+
+* New brand logo (outlined hexagon with a check on #534AB7) in the navbar, footer, browser tab icon (`src/app/icon.svg`) and home-screen icon (`src/app/apple-icon.jpg`); the 3D hero logo now has the same outline shape.
+* Company name and tagline: "True Solutions | Smart software solutions for your business" in English and "ترو سوليوشنز | حلول برمجية ذكية لأعمالك" in Arabic (page titles, logo, footer, messages).
+
+### Improvement
+
+* Added Flutter to the technologies section and the mobile apps service (page text and technology badges).
+
+### Fix
+
+* 3D hero logo: the check mark read backwards whenever the logo spun past 90°. The logo now sways gently instead of turning all the way round (scroll animation also ends facing forward), and the check is slightly thicker and glows so it reads like the white check on the logo.
