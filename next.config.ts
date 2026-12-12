@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    // 90 keeps project screenshots crisp on the cards; 75 is Next's default for everything else
+    qualities: [75, 90],
+  },
   async headers() {
     return [
       {

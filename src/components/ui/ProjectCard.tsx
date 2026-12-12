@@ -6,6 +6,9 @@ import type { Locale } from "@/i18n/config";
 import { categoryLabels, galleryLabels, type Project } from "@/content/projects";
 import styles from "./ProjectCard.module.css";
 
+/** Must be listed in images.qualities in next.config.ts. */
+const COVER_QUALITY = 90;
+
 interface ProjectCardProps {
   project: Project;
   locale: Locale;
@@ -18,21 +21,29 @@ export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
   const images = project.images ?? [];
   const cover = images[0];
   const title = project.title[locale];
+  const openViewer = () => viewer.current?.showModal();
+  const coverImage = cover && (
+    <Image src={cover.src} alt="" fill quality={COVER_QUALITY} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" />
+  );
 
   return (
     <article className={styles.project} data-project hidden={hidden}>
       {cover ? (
-        <button
-          type="button"
-          className={`${styles.cover} ${styles.shot}`}
-          onClick={() => viewer.current?.showModal()}
-          aria-label={`${galleryLabels.open[locale]}: ${title}`}
-        >
-          <Image src={cover.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" />
-          <span className={styles.count} aria-hidden="true">
+        <div className={`${styles.cover} ${styles.shot}`}>
+          {project.url ? (
+            // projects with a live site: the cover opens the site, the badge opens the screenshots
+            <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.shotLink} aria-label={`${galleryLabels.visit[locale]}: ${title}`}>
+              {coverImage}
+            </a>
+          ) : (
+            <button type="button" className={styles.shotLink} onClick={openViewer} aria-label={`${galleryLabels.open[locale]}: ${title}`}>
+              {coverImage}
+            </button>
+          )}
+          <button type="button" className={styles.count} onClick={openViewer} aria-label={`${galleryLabels.open[locale]} (${images.length})`}>
             {images.length}
-          </span>
-        </button>
+          </button>
+        </div>
       ) : (
         <div className={styles.cover} style={{ background: project.cover }} aria-hidden="true">
           <span />
@@ -54,14 +65,29 @@ export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
         >
           <div className={styles.viewerBar}>
             <h3>{title}</h3>
-            <button type="button" onClick={() => viewer.current?.close()}>
-              {galleryLabels.close[locale]}
-            </button>
+            <div className={styles.viewerActions}>
+              {project.url && (
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  {galleryLabels.visit[locale]}
+                </a>
+              )}
+              <button type="button" onClick={() => viewer.current?.close()}>
+                {galleryLabels.close[locale]}
+              </button>
+            </div>
           </div>
           <div className={styles.viewerImages}>
-            {images.map((image) => (
-              <Image key={image.src} src={image.src} alt={image.alt[locale]} width={1920} height={1080} sizes="(max-width: 1200px) 92vw, 1100px" />
-            ))}
+            {/* unoptimized: serve the 3840×2160 originals so zooming stays sharp */}
+            {images.map((image) => {
+              const shot = <Image key={image.src} src={image.src} alt={image.alt[locale]} width={3840} height={2160} unoptimized loading="lazy" />;
+              return project.url ? (
+                <a key={image.src} href={project.url} target="_blank" rel="noopener noreferrer">
+                  {shot}
+                </a>
+              ) : (
+                shot
+              );
+            })}
           </div>
         </dialog>
       )}

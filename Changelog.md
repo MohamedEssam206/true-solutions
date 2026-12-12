@@ -80,3 +80,13 @@
 ### Improvement
 
 * The projects note now applies to every project that has screenshots, not just Nexa ERP.
+
+## 2026-12-13 (Zaker project, sharper screenshots)
+
+### Feature
+
+* Added Zaker (zakereg.com, online learning platform) as the newest project with four screenshots. Projects can now have a `url`: the card image opens the live site in a new tab, the number badge opens the screenshots, and each screenshot in the viewer links to the site.
+
+### Fix
+
+* Project screenshots lost sharpness when zoomed. Root cause: Nexa ERP was captured at 1×, and every image went through the Next.js optimizer at its default quality of 75. All three projects now use 3840×2160 captures (WebP quality 92); the viewer serves the originals unoptimized and card covers are optimized at quality 90 (`images.qualities` in `next.config.ts`).

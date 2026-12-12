@@ -13,7 +13,7 @@ export const categoryLabels: Record<ProjectCategory | "all", Localized> = {
 };
 
 export interface ProjectImage {
-  /** Path under /public, 16:9 */
+  /** Path under /public, 16:9, captured at 3840×2160 so it stays sharp when zoomed. */
   src: string;
   alt: Localized;
 }
@@ -26,16 +26,35 @@ export interface Project {
   /** Cover colours, shown when a project has no screenshots yet. */
   cover: string;
   /** Real screenshots: the first is the card cover; all of them open in the viewer. */
-  images?: ProjectImage[];
+  images?: ProjectImage[];  /** Live site, linked from the viewer. */
+  url?: string;
 }
 
 export const galleryLabels = {
   open: { ar: "عرض صور المشروع", en: "View project screenshots" },
   close: { ar: "إغلاق", en: "Close" },
+  visit: { ar: "زيارة الموقع", en: "Visit the site" },
 } satisfies Record<string, Localized>;
 
 /** Newest first. Projects without images are illustrative samples, to be replaced with real work. */
 export const projects: Project[] = [
+  {
+    id: "zaker",
+    category: "web",
+    title: { ar: "ذاكر: منصة تعليمية أونلاين", en: "Zaker: online learning platform" },
+    text: {
+      ar: "منصة بتجمع المدرسين والطلاب: كورسات لكل سنة دراسية، صفحة لكل مدرس، فيديوهات واختبارات، وتقارير متابعة على الواتساب.",
+      en: "A platform that brings teachers and students together: courses for every school year, a page for each teacher, video lessons and quizzes, and progress reports on WhatsApp.",
+    },
+    url: "https://zakereg.com/",
+    cover: "linear-gradient(140deg,#0a5c8f,#1d8fd1 55%,#ffd23f)",
+    images: [
+      { src: "/projects/zaker/1-home.webp", alt: { ar: "الصفحة الرئيسية لذاكر", en: "Zaker home page" } },
+      { src: "/projects/zaker/2-years.webp", alt: { ar: "اختيار السنة الدراسية والكورسات", en: "Choosing a school year and its courses" } },
+      { src: "/projects/zaker/3-courses.webp", alt: { ar: "صفحة الكورسات مع البحث والفلاتر", en: "Courses page with search and filters" } },
+      { src: "/projects/zaker/4-teacher.webp", alt: { ar: "صفحة المدرس وكورساته", en: "A teacher's page and courses" } },
+    ],
+  },
   {
     id: "gozmatics",
     category: "app",
