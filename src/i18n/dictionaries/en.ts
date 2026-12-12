@@ -77,7 +77,7 @@ export const en: Dictionary = {
     all: "All work",
   },
   projects: {
-    note: "Illustrative design samples, to be replaced with your real projects.",
+    note: "Nexa ERP is real work: click its image to see more screenshots. The other projects are illustrative design samples.",
     filterLabel: "Filter projects",
     empty: "No projects in this field yet.",
   },

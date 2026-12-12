@@ -59,3 +59,14 @@
 ### Improvement
 
 * Contact form email configured locally: Gmail app password for truesolutions.support@gmail.com added to `.env.local` (git-ignored, not committed). SMTP login verified.
+
+## 2026-12-12 (Nexa ERP project)
+
+### Feature
+
+* Added Nexa ERP as the first real project in Work and Latest work, with four screenshots in `public/projects/nexa-erp/` (WebP). Clicking the card cover opens a viewer with every screenshot.
+* Projects can now carry `images`; projects without them keep the gradient cover.
+
+### Improvement
+
+* The projects note now says which project is real and which are illustrative samples.

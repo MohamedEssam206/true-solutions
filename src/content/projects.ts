@@ -12,17 +12,46 @@ export const categoryLabels: Record<ProjectCategory | "all", Localized> = {
   store: { ar: "متاجر إلكترونية", en: "Online stores" },
 };
 
+export interface ProjectImage {
+  /** Path under /public, 16:9 */
+  src: string;
+  alt: Localized;
+}
+
 export interface Project {
   id: string;
   category: ProjectCategory;
   title: Localized;
   text: Localized;
-  /** Cover colours until real screenshots are added. */
+  /** Cover colours, shown when a project has no screenshots yet. */
   cover: string;
+  /** Real screenshots: the first is the card cover; all of them open in the viewer. */
+  images?: ProjectImage[];
 }
 
-/** Illustrative samples: replace with real client work. Newest first. */
+export const galleryLabels = {
+  open: { ar: "عرض صور المشروع", en: "View project screenshots" },
+  close: { ar: "إغلاق", en: "Close" },
+} satisfies Record<string, Localized>;
+
+/** Newest first. Projects without images are illustrative samples, to be replaced with real work. */
 export const projects: Project[] = [
+  {
+    id: "nexa-erp",
+    category: "system",
+    title: { ar: "Nexa ERP: نظام إدارة شركات", en: "Nexa ERP: business management system" },
+    text: {
+      ar: "نظام ERP سحابي متعدد الشركات بالعربية والإنجليزية: مخزون ومبيعات ومشتريات وحسابات ومرتبات، مع مساعد ذكي يراجع البيانات.",
+      en: "A multi-company cloud ERP in Arabic and English: inventory, sales, purchases, accounting and payroll, with an AI assistant that reviews the data.",
+    },
+    cover: "linear-gradient(140deg,#2b2470,#534ab7 55%,#a99cf0)",
+    images: [
+      { src: "/projects/nexa-erp/1-hero.webp", alt: { ar: "الصفحة الرئيسية لـ Nexa ERP مع لوحة التحكم", en: "Nexa ERP home page with the dashboard" } },
+      { src: "/projects/nexa-erp/2-ai-assistant.webp", alt: { ar: "قسم المساعد الذكي", en: "The AI assistant section" } },
+      { src: "/projects/nexa-erp/3-login.webp", alt: { ar: "صفحة تسجيل الدخول", en: "The sign-in page" } },
+      { src: "/projects/nexa-erp/4-modules.webp", alt: { ar: "موديولات النظام", en: "The system's modules" } },
+    ],
+  },
   {
     id: "clinic-booking",
     category: "system",
