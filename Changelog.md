@@ -70,3 +70,13 @@
 ### Improvement
 
 * The projects note now says which project is real and which are illustrative samples.
+
+## 2026-12-13 (Gozmatics project)
+
+### Feature
+
+* Added Gozmatics (beauty store mobile app design) as the newest project, with four 1920×1080 screenshots in `public/projects/gozmatics/` composed from the Figma screens.
+
+### Improvement
+
+* The projects note now applies to every project that has screenshots, not just Nexa ERP.

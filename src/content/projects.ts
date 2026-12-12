@@ -37,6 +37,22 @@ export const galleryLabels = {
 /** Newest first. Projects without images are illustrative samples, to be replaced with real work. */
 export const projects: Project[] = [
   {
+    id: "gozmatics",
+    category: "app",
+    title: { ar: "جوزماتيكس: تطبيق متجر تجميل", en: "Gozmatics: beauty store app" },
+    text: {
+      ar: "تصميم تطبيق موبايل لمتجر منتجات تجميل طبيعية وعضوية: تسجيل، تصفح وبحث، صفحة منتج وتقييمات، سلة ودفع وتتبع الطلب.",
+      en: "Mobile app design for a natural and organic beauty store: sign-up, browsing and search, product pages and reviews, cart, checkout and order tracking.",
+    },
+    cover: "linear-gradient(140deg,#24503b,#3f7a5c 55%,#dde9e0)",
+    images: [
+      { src: "/projects/gozmatics/2-home.webp", alt: { ar: "الرئيسية والفئات والأكثر مبيعًا", en: "Home, categories and best sellers" } },
+      { src: "/projects/gozmatics/3-product.webp", alt: { ar: "صفحة المنتج والتقييمات والمفضلة", en: "Product page, reviews and wishlist" } },
+      { src: "/projects/gozmatics/4-cart-orders.webp", alt: { ar: "السلة وإتمام الطلب وتتبعه", en: "Cart, checkout and order tracking" } },
+      { src: "/projects/gozmatics/1-onboarding.webp", alt: { ar: "شاشة البداية والتعريف وتسجيل الدخول", en: "Splash, onboarding and sign-in" } },
+    ],
+  },
+  {
     id: "nexa-erp",
     category: "system",
     title: { ar: "Nexa ERP: نظام إدارة شركات", en: "Nexa ERP: business management system" },
