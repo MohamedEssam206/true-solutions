@@ -77,7 +77,7 @@ export const en: Dictionary = {
     all: "All work",
   },
   projects: {
-    note: "Click a real project's image to see more screenshots. Projects without screenshots are illustrative design samples.",
+    note: "Click the number on a project's image to see all its screenshots. Projects marked “Design sample” are illustrative examples we designed.",
     filterLabel: "Filter projects",
     empty: "No projects in this field yet.",
   },
@@ -138,7 +138,7 @@ export const en: Dictionary = {
     knowUs: "Get to know us",
   },
   footer: {
-    blurb: "True Solutions is a Cairo-based software company building smart software for businesses: websites, apps and management systems designed to grow your business.",
+    blurb: "True Solutions is an Egypt-based software company building smart software for businesses: websites, apps and management systems designed to grow your business.",
     pages: "Pages",
     contact: "Contact us",
     rights: "© 2026 True Solutions. All rights reserved.",

@@ -52,7 +52,10 @@ export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
           <span />
         </div>
       )}
-      <small className={styles.category}>{categoryLabels[project.category][locale]}</small>
+      <small className={styles.category}>
+        {categoryLabels[project.category][locale]}
+        {project.sample && <span className={styles.sample}>{galleryLabels.sample[locale]}</span>}
+      </small>
       <h3>{title}</h3>
       <p>{project.text[locale]}</p>
 
@@ -64,7 +67,10 @@ export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
           onClick={(event) => event.target === event.currentTarget && viewer.current?.close()}
         >
           <div className={styles.viewerBar}>
-            <h3>{title}</h3>
+            <h3>
+              {title}
+              {project.sample && <span className={styles.sample}>{galleryLabels.sample[locale]}</span>}
+            </h3>
             <div className={styles.viewerActions}>
               {project.url && (
                 <a href={project.url} target="_blank" rel="noopener noreferrer">

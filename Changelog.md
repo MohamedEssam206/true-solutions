@@ -90,3 +90,21 @@
 ### Fix
 
 * Project screenshots lost sharpness when zoomed. Root cause: Nexa ERP was captured at 1×, and every image went through the Next.js optimizer at its default quality of 75. All three projects now use 3840×2160 captures (WebP quality 92); the viewer serves the originals unoptimized and card covers are optimized at quality 90 (`images.qualities` in `next.config.ts`).
+
+## 2026-12-13 (Gozmatics online store)
+
+### Feature
+
+* Added the Gozmatics online store (website design) as the newest project, under Online stores, with four screenshots in `public/projects/gozmatics-store/`. They are 1600×900 (1440×900 captures with the page background extended at the sides), less sharp when zoomed than the other projects.
+
+### Improvement
+
+* The company blurb (footer and About page) now says Egypt instead of Cairo.
+
+## 2026-12-13 (design samples)
+
+### Feature
+
+* Added three design samples with 3840×2160 screenshots: cashier / point of sale, warehouse management and gym management. The screens are mock-ups with made-up data, not client work.
+* Projects can be marked `sample: true`, which shows a "Design sample" label on the card and in the viewer. The projects note explains the label.
+* Removed the six older samples that had no screenshots.

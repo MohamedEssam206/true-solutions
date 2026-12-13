@@ -13,7 +13,7 @@ export const categoryLabels: Record<ProjectCategory | "all", Localized> = {
 };
 
 export interface ProjectImage {
-  /** Path under /public, 16:9, captured at 3840×2160 so it stays sharp when zoomed. */
+  /** Path under /public, 16:9, ideally captured at 3840×2160 so it stays sharp when zoomed. */
   src: string;
   alt: Localized;
 }
@@ -26,7 +26,10 @@ export interface Project {
   /** Cover colours, shown when a project has no screenshots yet. */
   cover: string;
   /** Real screenshots: the first is the card cover; all of them open in the viewer. */
-  images?: ProjectImage[];  /** Live site, linked from the viewer. */
+  images?: ProjectImage[];
+  /** Design sample made by us, not delivered client work: the card and viewer say so. */
+  sample?: boolean;
+  /** Live site, linked from the viewer. */
   url?: string;
 }
 
@@ -34,10 +37,27 @@ export const galleryLabels = {
   open: { ar: "عرض صور المشروع", en: "View project screenshots" },
   close: { ar: "إغلاق", en: "Close" },
   visit: { ar: "زيارة الموقع", en: "Visit the site" },
+  sample: { ar: "نموذج تصميم", en: "Design sample" },
 } satisfies Record<string, Localized>;
 
-/** Newest first. Projects without images are illustrative samples, to be replaced with real work. */
+/** Real work first (newest first), then design samples, to be replaced with real work. */
 export const projects: Project[] = [
+  {
+    id: "gozmatics-store",
+    category: "store",
+    title: { ar: "جوزماتيكس: متجر تجميل إلكتروني", en: "Gozmatics: online beauty store" },
+    text: {
+      ar: "تصميم موقع متجر لمنتجات تجميل عضوية وعادية: بحث وفلاتر، صفحة منتج بالأحجام والتقييمات، سلة ومفضلة، وحساب لمتابعة الطلبات والإرجاع.",
+      en: "Website design for a store selling organic and regular beauty products: search and filters, product pages with sizes and reviews, cart and wishlist, and an account for tracking orders and returns.",
+    },
+    cover: "linear-gradient(140deg,#2f5143,#3f6b52 55%,#f4ebe1)",
+    images: [
+      { src: "/projects/gozmatics-store/1-home.webp", alt: { ar: "الصفحة الرئيسية لمتجر جوزماتيكس", en: "Gozmatics store home page" } },
+      { src: "/projects/gozmatics-store/2-shop.webp", alt: { ar: "قسم العناية بالبشرة مع الفلاتر", en: "Skincare category with filters" } },
+      { src: "/projects/gozmatics-store/3-product.webp", alt: { ar: "صفحة المنتج والأحجام والسعر", en: "Product page with sizes and price" } },
+      { src: "/projects/gozmatics-store/4-orders.webp", alt: { ar: "حساب العميل وتتبع الطلبات", en: "Customer account and order tracking" } },
+    ],
+  },
   {
     id: "zaker",
     category: "web",
@@ -88,46 +108,50 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "clinic-booking",
+    id: "cashier-pos",
     category: "system",
-    title: { ar: "منصة حجوزات عيادات", en: "Clinic booking platform" },
-    text: { ar: "حجز مواعيد أونلاين مع لوحة تحكم للأطباء.", en: "Online appointments with a dashboard for doctors." },
-    cover: "linear-gradient(140deg,#2b1fb8,#6d5efc 55%,#7fe7ff)",
+    sample: true,
+    title: { ar: "نظام كاشير ونقاط بيع", en: "Cashier and point of sale" },
+    text: {
+      ar: "شاشة بيع سريعة للكافيهات والمحلات: باركود وفواتير، دفع كاش أو كارت أو محفظة، وتقفيل الوردية وعدّ الدرج.",
+      en: "A fast sales screen for cafés and shops: barcodes and invoices, cash, card or wallet payments, and end-of-shift cash counting.",
+    },
+    cover: "linear-gradient(140deg,#8f1d10,#d8341f 55%,#fbc9c1)",
+    images: [
+      { src: "/projects/cashier-pos/1-sale.webp", alt: { ar: "شاشة البيع والفاتورة", en: "Sales screen with the invoice" } },
+      { src: "/projects/cashier-pos/2-payment.webp", alt: { ar: "الدفع ومعاينة الإيصال", en: "Payment and receipt preview" } },
+      { src: "/projects/cashier-pos/3-shift.webp", alt: { ar: "تقفيل الوردية وعدّ الدرج", en: "Closing the shift and counting the drawer" } },
+    ],
   },
   {
-    id: "fashion-store",
-    category: "store",
-    title: { ar: "متجر أزياء إلكتروني", en: "Fashion online store" },
-    text: { ar: "متجر كامل بالدفع الإلكتروني وتتبّع الشحنات.", en: "A full store with online payments and shipment tracking." },
-    cover: "linear-gradient(140deg,#0b3b52,#118ab2 50%,#7fe7ff)",
-  },
-  {
-    id: "delivery-app",
-    category: "app",
-    title: { ar: "تطبيق توصيل طلبات", en: "Delivery app" },
-    text: { ar: "تتبّع المندوب على الخريطة وإشعارات لحظية.", en: "Live courier tracking on the map with instant notifications." },
-    cover: "linear-gradient(140deg,#3b1a6e,#8b5cf6 50%,#e0d7ff)",
-  },
-  {
-    id: "sales-dashboard",
+    id: "inventory-system",
     category: "system",
-    title: { ar: "لوحة تحكم مبيعات", en: "Sales dashboard" },
-    text: { ar: "تقارير لحظية للمبيعات والمخزون لعدة فروع.", en: "Live sales and inventory reports across branches." },
-    cover: "linear-gradient(140deg,#16161f,#3a3a55 50%,#6d5efc)",
+    sample: true,
+    title: { ar: "نظام إدارة مخازن", en: "Warehouse management system" },
+    text: {
+      ar: "أرصدة كل المخازن في شاشة واحدة، تنبيه لما الصنف يقرّب يخلص، وتحويلات بين الفروع بالباركود.",
+      en: "Stock for every warehouse on one screen, alerts when an item runs low, and barcode transfers between branches.",
+    },
+    cover: "linear-gradient(140deg,#15181b,#45330d 55%,#ffb224)",
+    images: [
+      { src: "/projects/inventory-system/1-stock.webp", alt: { ar: "أرصدة المخازن وتنبيهات النواقص", en: "Stock levels and low-stock alerts" } },
+      { src: "/projects/inventory-system/2-transfer.webp", alt: { ar: "تجهيز تحويل بين مخزنين", en: "Preparing a transfer between warehouses" } },
+    ],
   },
   {
-    id: "real-estate",
-    category: "web",
-    title: { ar: "موقع شركة عقارات", en: "Real estate website" },
-    text: { ar: "عرض الوحدات مع بحث متقدم وحجز موعد معاينة.", en: "Property listings with advanced search and viewing bookings." },
-    cover: "linear-gradient(140deg,#0e2a47,#2563eb 55%,#93c5fd)",
-  },
-  {
-    id: "restaurant-app",
-    category: "app",
-    title: { ar: "تطبيق طلبات مطعم", en: "Restaurant ordering app" },
-    text: { ar: "قائمة طعام تفاعلية وطلب ودفع من الموبايل.", en: "An interactive menu with ordering and payment from the phone." },
-    cover: "linear-gradient(140deg,#1e1b4b,#7c3aed 50%,#7fe7ff)",
+    id: "gym-management",
+    category: "system",
+    sample: true,
+    title: { ar: "نظام إدارة جيم", en: "Gym management system" },
+    text: {
+      ar: "تسجيل دخول المشتركين ومتابعة الباقات ومواعيد انتهائها، وجدول الكلاسات والحجوزات.",
+      en: "Member check-in, memberships and their expiry dates, plus the class schedule and bookings.",
+    },
+    cover: "linear-gradient(140deg,#0f1530,#2447f5 55%,#c9d3ff)",
+    images: [
+      { src: "/projects/gym-management/1-checkin.webp", alt: { ar: "تسجيل دخول المشتركين", en: "Member check-in" } },
+      { src: "/projects/gym-management/2-classes.webp", alt: { ar: "جدول الكلاسات الأسبوعي", en: "Weekly class schedule" } },
+    ],
   },
 ];
 
