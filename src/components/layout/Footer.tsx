@@ -44,6 +44,10 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
 
       <div className={`wrap ${styles.bottom}`}>
         <span>{t.footer.rights}</span>
+        <nav className={styles.legal} aria-label={`${t.footer.privacy} / ${t.footer.terms}`}>
+          <Link href={pagePath(locale, "privacy")}>{t.footer.privacy}</Link>
+          <Link href={pagePath(locale, "terms")}>{t.footer.terms}</Link>
+        </nav>
         <span>{t.footer.made}</span>
       </div>
     </footer>

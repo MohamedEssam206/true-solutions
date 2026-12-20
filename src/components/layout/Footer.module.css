@@ -54,6 +54,19 @@
   font-size: 14px;
 }
 
+.legal {
+  display: flex;
+  gap: 22px;
+}
+
+.legal a {
+  transition: color 0.3s;
+}
+
+.legal a:hover {
+  color: var(--ink);
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);

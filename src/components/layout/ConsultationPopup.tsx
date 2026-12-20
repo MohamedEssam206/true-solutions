@@ -70,6 +70,7 @@ export function ConsultationPopup({ locale, t }: { locale: Locale; t: Dictionary
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      data-lenis-prevent
       aria-labelledby="consult-title"
       onClose={onClose}
       onClick={(event) => {

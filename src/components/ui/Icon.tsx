@@ -93,6 +93,20 @@ const lineIcons = {
       <path d="M3 15h18" />
     </>
   ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+    </>
+  ),
+  pen: <path d="M15 4l5 5L9 20H4v-5zM13 6l5 5" />,
+  code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+  rocket: (
+    <>
+      <path d="M14 4c3-1 6-1 6-1s0 3-1 6l-6 6-5-5z" />
+      <path d="M8 10H5l-2 3 4 1M14 16v3l-3 2-1-4M15.5 8.5h.01" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 const brandIcons = {

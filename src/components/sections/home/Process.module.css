@@ -1,56 +1,184 @@
+/* A light panel in night mode and a dark one in day mode, so it always stands out from the page. */
+.journey {
+  --ink: #0d0b1f;
+  --mute: #5d5a78;
+  --soft: #3a3753;
+  --line: #0d0b1f14;
+  --line-strong: #0d0b1f2e;
+  --accent: #9b6bff;
+  --tag-color: #6d5efc;
+  --wm-stroke: #6d5efc80;
+  --card-bg: #efeaff;
+  --card-line: #6d5efc26;
+  --chip-bg: #0d0b1f;
+  --chip-ink: #fff;
+  --number: #6d5efc59;
+  padding-bottom: clamp(64px, 7vw, 104px);
+  overflow: hidden;
+  border-radius: clamp(28px, 4vw, 56px);
+  background: #f7f5ff;
+  color: var(--ink);
+}
+
+:global(:root[data-mode="light"]) .journey {
+  --ink: #f4f4f8;
+  --mute: #a9a6c4;
+  --soft: #d0cee2;
+  --line: #ffffff17;
+  --line-strong: #ffffff40;
+  --accent: #b9a6ff;
+  --tag-color: #b9a6ff;
+  --wm-stroke: #b9a6ff80;
+  --card-bg: #15122b;
+  --card-line: #b9a6ff26;
+  --chip-bg: #7c5cff;
+  --chip-ink: #fff;
+  --number: #b9a6ff59;
+  background: #0b0918;
+}
+
+.glow {
+  position: absolute;
+  top: -120px;
+  inset-inline-end: -120px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9b6bff55, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
 .steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.row {
+/* the <li> is moved by the scroll-in animation; the card inside does the lift and tilt */
+.step {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 32px;
-  padding: 38px 0;
 }
 
-/* divider; --line-scale is animated from 0 to 1 */
-.row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  height: 1px;
-  background: var(--line);
-  transform: scaleX(var(--line-scale, 1));
-  transform-origin: right;
+/* every second card sits lower, like steps on a path */
+.step:nth-child(even) {
+  margin-top: 44px;
 }
 
-:global([dir="ltr"]) .row::before {
-  transform-origin: left;
+.card {
+  position: relative;
+  padding: 20px 22px 28px;
+  border: 1px solid var(--card-line);
+  border-radius: 26px;
+  background: var(--card-bg);
+  transition:
+    transform 0.7s var(--ease-out),
+    background 0.6s ease,
+    border-color 0.6s ease,
+    box-shadow 0.7s var(--ease-out);
 }
 
-.row h3 {
+/* the highlighted step: filled with the brand colour, lifted and slightly tilted */
+.card[data-active] {
+  z-index: 1;
+  border-color: transparent;
+  background: linear-gradient(160deg, #5b3ff0 0%, #7c5cff 55%, #a184ff 100%);
+  box-shadow: 0 34px 60px -22px #6d5efcb3;
+  transform: translateY(-14px) rotate(-2deg);
+}
+
+.top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 18px;
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 500;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: clamp(36px, 5vw, 64px);
 }
 
-.row small {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--accent);
+.number {
+  direction: ltr;
+  font: 300 clamp(52px, 5.4vw, 78px) / 0.9 var(--font);
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--number);
+  transition: -webkit-text-stroke-color 0.4s;
 }
 
-.row p {
+.card[data-active] .number {
+  -webkit-text-stroke-color: #ffffffb3;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  transition: transform 0.6s var(--ease-out), background 0.4s;
+}
+
+.card[data-active] .icon {
+  background: #fff;
+  color: #6d5efc;
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.stage {
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tag-color);
+  transition: color 0.5s;
+}
+
+.card[data-active] :is(.stage, h3, .text) {
+  color: #fff;
+}
+
+.card[data-active] .text {
+  opacity: 0.9;
+}
+
+.step h3 {
+  margin-bottom: 12px;
+  font-size: clamp(19px, 1.7vw, 23px);
+}
+
+.text {
   margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
   color: var(--mute);
+  transition: color 0.5s;
 }
 
-@media (max-width: 900px) {
-  .row {
+@media (prefers-reduced-motion: reduce) {
+  .card[data-active] {
+    transform: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 0;
+  }
+
+  .step:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .steps {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
   }
 }

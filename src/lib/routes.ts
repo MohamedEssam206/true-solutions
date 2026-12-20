@@ -4,6 +4,8 @@ export const pages = {
   home: "/",
   about: "/about/",
   work: "/work/",
+  privacy: "/privacy-policy/",
+  terms: "/terms/",
 } as const;
 
 export type PageKey = keyof typeof pages;

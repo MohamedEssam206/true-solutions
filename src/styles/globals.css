@@ -60,6 +60,8 @@
 
 html {
   scroll-padding-top: 90px;
+  /* a stray wide element must never widen the page on phones (clip, not hidden: keeps position: sticky working) */
+  overflow-x: clip;
 }
 
 body {

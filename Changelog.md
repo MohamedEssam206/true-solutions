@@ -108,3 +108,67 @@
 * Added three design samples with 3840×2160 screenshots: cashier / point of sale, warehouse management and gym management. The screens are mock-ups with made-up data, not client work.
 * Projects can be marked `sample: true`, which shows a "Design sample" label on the card and in the viewer. The projects note explains the label.
 * Removed the six older samples that had no screenshots.
+
+## 2026-12-20 (Services, journey, why us, legal pages)
+
+### Feature
+
+* Home services section redesigned: numbered list beside a showcase panel (counter, animated orbs, description, technologies, details link). Plays through the services by itself while on screen until the visitor hovers, focuses or taps one; on small screens the details open under the chosen row.
+* New "Why True Solutions" home section: team of two partners, 5+ years, 25+ live projects, live in Saudi Arabia, UAE, Egypt, Canada and the USA; animated counters and four promises. Uses the logo glyph (hexagon + check, without the square badge).
+* "Our journey" replaces the four-step process: five staggered cards (Discovery → Launch) on a contrasting rounded panel.
+* Privacy policy (`/privacy-policy/`) and terms and conditions (`/terms/`) pages in Arabic and English, with a table of contents; linked from the footer. Text describes how this site really handles data (contact form by email, no database, no tracking cookies).
+
+### Improvement
+
+* The company name is always "True Solutions" in English, also in Arabic pages, tab title and messages.
+* WhatsApp floating button is now a round icon with soft pulsing rings.
+* Shared `FeatureHead` section heading (dot tag, large title, lead with underlined link, outlined watermark word) and `LogoGlyph`.
+
+### Refactor
+
+* Removed the unused service card illustration field (`mock`) and the old bento styles.
+
+## 2026-12-20 (Logo without badge)
+
+### Improvement
+
+* Navbar, footer and the browser tab icon now show the logo glyph alone (hexagon + check), without the square badge.
+* "Why True Solutions" shows three numbers (years, live projects, countries); the partners box was removed.
+
+## 2026-12-20 (Section watermark above the heading)
+
+### Improvement
+
+* The big outlined word (SERVICES, VALUE, JOURNEY) now sits on its own line above each section heading instead of behind the text, with a stronger outline and a soft fill so it is clearly visible, on every page and in both languages.
+
+## 2026-12-20 (Mobile layout, project strip, viewer scrolling)
+
+### Feature
+
+* Projects (home "latest work" and the Work page) now run side by side in an endless strip that slides by itself, edge to edge. It pauses on hover, touch, focus, off screen or while a project viewer is open; it can be swiped on phones and has previous/next arrows. When all filtered projects fit on screen it stands still and centres them. Home now shows the 6 newest projects.
+
+### Fix
+
+* The project screenshot viewer (and the consultation popup) did not scroll with the mouse wheel; only dragging the scrollbar worked. Root cause: Lenis smooth scrolling takes every wheel event for the page. The dialogs now carry `data-lenis-prevent`.
+* Projects disappeared after switching category filters: each card had its own scroll-in trigger, measured while it was hidden. The per-card entrance was removed; the strip reveals as one block.
+* Mobile: the brand name no longer wraps onto two lines in the navbar; section headings and the "Why" section are tighter on phones (numbers side by side, compact promises); `html` clips horizontal overflow so a stray wide element can never zoom the page out.
+
+### Refactor
+
+* Removed the unused project grid (`ProjectGrid`, `hidden` prop, grid styles) and the `[data-project]` scroll watcher.
+
+## 2026-12-20 (Journey highlight)
+
+### Feature
+
+* "Our journey": one step at a time is highlighted (brand-colour fill, white icon, lifted and slightly tilted). The highlight walks through the steps by itself while the section is on screen and follows the mouse when the visitor points at a card. No movement for reduced-motion visitors.
+
+## 2026-12-20 (SiteClinic project, design samples removed)
+
+### Feature
+
+* Added SiteClinic (sitecliniceg.com, website repair and care service) as the newest project, with four 3840×2160 screenshots (WebP, quality 92) in `public/projects/siteclinic/` and a link to the live site.
+
+### Improvement
+
+* Removed the three design samples (cashier/POS, warehouse, gym) and their screenshots, so the work section shows delivered client work only. The "Design sample" label and its styles were removed, and the projects note no longer mentions samples.

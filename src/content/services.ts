@@ -2,8 +2,6 @@ import type { Localized } from "@/i18n/config";
 import type { IconName } from "@/components/ui/Icon";
 import type { TechnologyId } from "./technologies";
 
-export type ServiceMock = "ui" | "code";
-
 export interface Service {
   /** Used in the page address: /ar/services/<slug>/ */
   slug: string;
@@ -16,15 +14,12 @@ export interface Service {
   /** What the client gets. */
   deliverables: Localized[];
   technologies: TechnologyId[];
-  /** Wide cards span two columns on the home page and show a small illustration. */
-  mock?: ServiceMock;
 }
 
 export const services: Service[] = [
   {
     slug: "web-development",
     icon: "web",
-    mock: "ui",
     title: { ar: "تطوير المواقع", en: "Web development" },
     text: {
       ar: "مواقع ومنصات سريعة، متوافقة مع محركات البحث، بلوحة تحكم سهلة تديرها بنفسك.",
@@ -113,7 +108,6 @@ export const services: Service[] = [
   {
     slug: "cloud-devops",
     icon: "cloud",
-    mock: "code",
     title: { ar: "الحوسبة السحابية و DevOps", en: "AWS Cloud & DevOps" },
     text: {
       ar: "نرفع مشروعك على AWS ونجهّز النشر التلقائي والمراقبة، ونطوّره باستمرار بعد الإطلاق.",

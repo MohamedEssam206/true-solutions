@@ -7,8 +7,7 @@ import styles from "./WhatsAppFloat.module.css";
 export function WhatsAppFloat({ t }: { t: Dictionary }) {
   return (
     <a className={styles.float} href={whatsappLink(t.whatsapp.greeting)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp.aria}>
-      <Icon name="whatsapp" size={26} />
-      <span className={styles.label}>{t.whatsapp.label}</span>
+      <Icon name="whatsapp" size={30} />
     </a>
   );
 }
