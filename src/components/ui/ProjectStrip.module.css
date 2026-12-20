@@ -1,0 +1,98 @@
+/* runs edge to edge across the screen, outside the page's content width */
+.strip {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+.viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  /* soft fade at both screen edges */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding: 6px 0 10px;
+}
+
+.slot {
+  flex: 0 0 clamp(270px, 28vw, 400px);
+}
+
+.slot[hidden] {
+  display: none;
+}
+
+/* everything fits: no copy, no movement, centred */
+.strip[data-fits] .track {
+  width: auto;
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+.strip[data-fits] [data-clone] {
+  display: none;
+}
+
+.strip[data-fits] .viewport {
+  mask-image: none;
+}
+
+.arrows {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--glass);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.arrows button:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+  transform: scale(1.06);
+}
+
+/* the "previous" arrow points against the reading direction */
+.back {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .back {
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .slot {
+    flex-basis: 80vw;
+  }
+
+  .track {
+    gap: 16px;
+  }
+
+  .viewport {
+    mask-image: none;
+  }
+}

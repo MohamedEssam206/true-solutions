@@ -9,7 +9,6 @@ import { gsap, ScrollTrigger, motionEnabled, useGSAP } from "@/lib/gsap";
  *   [data-reveal]  fades up out of a blur ("pop" = spins in)
  *   [data-card3d]  cards tip up in 3D, in batches
  *   [data-row]     process row — divider draws, then content rises
- *   [data-project] project card — sets [data-inview] while on screen (CSS does the rest)
  *   [data-words]   statement — words light up as you scroll
  *   [data-bgfx]    background glow — fades out after the intro
  * Reveals play on the way down and rewind on the way back up.
@@ -65,17 +64,6 @@ function animateRows() {
   });
 }
 
-function watchProjects() {
-  gsap.utils.toArray<HTMLElement>("[data-project]").forEach((card) => {
-    ScrollTrigger.create({
-      trigger: card,
-      start: "top 88%",
-      end: "bottom 10%",
-      onToggle: (self) => card.toggleAttribute("data-inview", self.isActive),
-    });
-  });
-}
-
 function animateStatement() {
   const statement = document.querySelector("[data-words]");
   if (!statement) return;
@@ -102,7 +90,6 @@ export function ScrollAnimations() {
       animateReveals();
       animateCards();
       animateRows();
-      watchProjects();
       animateStatement();
     },
     { dependencies: [pathname], revertOnUpdate: true },

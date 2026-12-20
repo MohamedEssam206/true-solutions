@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import type { Locale } from "@/i18n/config";
 import { categoryLabels, galleryLabels, type Project } from "@/content/projects";
 import styles from "./ProjectCard.module.css";
@@ -12,22 +12,21 @@ const COVER_QUALITY = 90;
 interface ProjectCardProps {
   project: Project;
   locale: Locale;
-  hidden?: boolean;
 }
 
-/** Opens from a smaller window when it scrolls into view (data-project, see ScrollAnimations). */
-export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
+/** One project: cover (screenshots or an illustration), category, title and summary. */
+export function ProjectCard({ project, locale }: ProjectCardProps) {
   const viewer = useRef<HTMLDialogElement>(null);
   const images = project.images ?? [];
   const cover = images[0];
   const title = project.title[locale];
   const openViewer = () => viewer.current?.showModal();
   const coverImage = cover && (
-    <Image src={cover.src} alt="" fill quality={COVER_QUALITY} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" />
+    <Image src={cover.src} alt="" fill quality={COVER_QUALITY} sizes="(max-width: 640px) 80vw, 400px" />
   );
 
   return (
-    <article className={styles.project} data-project hidden={hidden}>
+    <article className={styles.project}>
       {cover ? (
         <div className={`${styles.cover} ${styles.shot}`}>
           {project.url ? (
@@ -52,10 +51,7 @@ export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
           <span />
         </div>
       )}
-      <small className={styles.category}>
-        {categoryLabels[project.category][locale]}
-        {project.sample && <span className={styles.sample}>{galleryLabels.sample[locale]}</span>}
-      </small>
+      <small className={styles.category}>{categoryLabels[project.category][locale]}</small>
       <h3>{title}</h3>
       <p>{project.text[locale]}</p>
 
@@ -64,13 +60,12 @@ export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
           ref={viewer}
           className={styles.viewer}
           aria-label={title}
+          // let the wheel scroll the screenshots; Lenis would otherwise take it for the page
+          data-lenis-prevent
           onClick={(event) => event.target === event.currentTarget && viewer.current?.close()}
         >
           <div className={styles.viewerBar}>
-            <h3>
-              {title}
-              {project.sample && <span className={styles.sample}>{galleryLabels.sample[locale]}</span>}
-            </h3>
+            <h3>{title}</h3>
             <div className={styles.viewerActions}>
               {project.url && (
                 <a href={project.url} target="_blank" rel="noopener noreferrer">
@@ -101,6 +96,3 @@ export function ProjectCard({ project, locale, hidden }: ProjectCardProps) {
   );
 }
 
-export function ProjectGrid({ children }: { children: ReactNode }) {
-  return <div className={styles.grid}>{children}</div>;
-}

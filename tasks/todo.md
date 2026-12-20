@@ -133,3 +133,13 @@ headings (cloud title now Arabic + one English word), tabs overflowing, and the 
 Review: no user input is rendered; the WhatsApp text is fixed copy; links to external sites keep
 `noopener noreferrer`; 0 vulnerabilities. Note: the navbar ships the service titles to the browser
 (a few hundred bytes).
+
+## 2026-12-20 — Services / journey / why us / legal pages
+
+- [x] Analyze current home sections, tokens and animation hooks
+- [x] Logo glyph without badge (`LogoGlyph`)
+- [x] Services showcase (list + panel), journey (5 steps), why True Solutions
+- [x] Name "True Solutions" in English everywhere; round WhatsApp button
+- [x] Privacy policy and terms pages + footer links
+- [x] Validate: build, typecheck, lint; checked desktop/mobile, night/day, ar/en in the browser
+- [x] Code + security review; changelog

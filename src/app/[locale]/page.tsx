@@ -9,6 +9,7 @@ import { Process } from "@/components/sections/home/Process";
 import { Services } from "@/components/sections/home/Services";
 import { Statement } from "@/components/sections/home/Statement";
 import { Technologies } from "@/components/sections/home/Technologies";
+import { WhyUs } from "@/components/sections/home/WhyUs";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -20,6 +21,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Hero locale={locale} t={t} />
       <Statement t={t} />
       <Services locale={locale} t={t} />
+      <WhyUs locale={locale} t={t} />
       <Technologies locale={locale} t={t} />
       <LatestWork locale={locale} t={t} />
       <Process locale={locale} t={t} />

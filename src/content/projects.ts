@@ -27,8 +27,6 @@ export interface Project {
   cover: string;
   /** Real screenshots: the first is the card cover; all of them open in the viewer. */
   images?: ProjectImage[];
-  /** Design sample made by us, not delivered client work: the card and viewer say so. */
-  sample?: boolean;
   /** Live site, linked from the viewer. */
   url?: string;
 }
@@ -37,11 +35,27 @@ export const galleryLabels = {
   open: { ar: "عرض صور المشروع", en: "View project screenshots" },
   close: { ar: "إغلاق", en: "Close" },
   visit: { ar: "زيارة الموقع", en: "Visit the site" },
-  sample: { ar: "نموذج تصميم", en: "Design sample" },
 } satisfies Record<string, Localized>;
 
-/** Real work first (newest first), then design samples, to be replaced with real work. */
+/** Real client work, newest first. */
 export const projects: Project[] = [
+  {
+    id: "siteclinic",
+    category: "web",
+    title: { ar: "عيادة المواقع: إصلاح وصيانة المواقع", en: "SiteClinic: website repair and care" },
+    text: {
+      ar: "موقع لخدمة فحص وإصلاح وصيانة وحماية مواقع WordPress وLaravel: كشف مجاني، خدمات وأسعار واضحة، حالات عالجناها، وطلب كشف بخطوات بسيطة، بالعربية والإنجليزية مع وضع ليلي.",
+      en: "A site for a service that checks, repairs, maintains and secures WordPress and Laravel websites: free check-up, clear services and pricing, case studies and a simple request flow, in Arabic and English with dark mode.",
+    },
+    url: "https://sitecliniceg.com/",
+    cover: "linear-gradient(140deg,#0d2a4a,#14385f 55%,#17b3a3)",
+    images: [
+      { src: "/projects/siteclinic/1-home.webp", alt: { ar: "الصفحة الرئيسية لعيادة المواقع", en: "SiteClinic home page" } },
+      { src: "/projects/siteclinic/2-services.webp", alt: { ar: "قسم ماذا نعالج والخدمات", en: "What we treat: the services" } },
+      { src: "/projects/siteclinic/3-how-it-works.webp", alt: { ar: "كيف نعمل ولماذا عيادة المواقع", en: "How it works and why SiteClinic" } },
+      { src: "/projects/siteclinic/4-services-page.webp", alt: { ar: "صفحة الخدمات بالأعراض والعلاج", en: "Services page with symptoms and fixes" } },
+    ],
+  },
   {
     id: "gozmatics-store",
     category: "store",
@@ -107,52 +121,6 @@ export const projects: Project[] = [
       { src: "/projects/nexa-erp/4-modules.webp", alt: { ar: "موديولات النظام", en: "The system's modules" } },
     ],
   },
-  {
-    id: "cashier-pos",
-    category: "system",
-    sample: true,
-    title: { ar: "نظام كاشير ونقاط بيع", en: "Cashier and point of sale" },
-    text: {
-      ar: "شاشة بيع سريعة للكافيهات والمحلات: باركود وفواتير، دفع كاش أو كارت أو محفظة، وتقفيل الوردية وعدّ الدرج.",
-      en: "A fast sales screen for cafés and shops: barcodes and invoices, cash, card or wallet payments, and end-of-shift cash counting.",
-    },
-    cover: "linear-gradient(140deg,#8f1d10,#d8341f 55%,#fbc9c1)",
-    images: [
-      { src: "/projects/cashier-pos/1-sale.webp", alt: { ar: "شاشة البيع والفاتورة", en: "Sales screen with the invoice" } },
-      { src: "/projects/cashier-pos/2-payment.webp", alt: { ar: "الدفع ومعاينة الإيصال", en: "Payment and receipt preview" } },
-      { src: "/projects/cashier-pos/3-shift.webp", alt: { ar: "تقفيل الوردية وعدّ الدرج", en: "Closing the shift and counting the drawer" } },
-    ],
-  },
-  {
-    id: "inventory-system",
-    category: "system",
-    sample: true,
-    title: { ar: "نظام إدارة مخازن", en: "Warehouse management system" },
-    text: {
-      ar: "أرصدة كل المخازن في شاشة واحدة، تنبيه لما الصنف يقرّب يخلص، وتحويلات بين الفروع بالباركود.",
-      en: "Stock for every warehouse on one screen, alerts when an item runs low, and barcode transfers between branches.",
-    },
-    cover: "linear-gradient(140deg,#15181b,#45330d 55%,#ffb224)",
-    images: [
-      { src: "/projects/inventory-system/1-stock.webp", alt: { ar: "أرصدة المخازن وتنبيهات النواقص", en: "Stock levels and low-stock alerts" } },
-      { src: "/projects/inventory-system/2-transfer.webp", alt: { ar: "تجهيز تحويل بين مخزنين", en: "Preparing a transfer between warehouses" } },
-    ],
-  },
-  {
-    id: "gym-management",
-    category: "system",
-    sample: true,
-    title: { ar: "نظام إدارة جيم", en: "Gym management system" },
-    text: {
-      ar: "تسجيل دخول المشتركين ومتابعة الباقات ومواعيد انتهائها، وجدول الكلاسات والحجوزات.",
-      en: "Member check-in, memberships and their expiry dates, plus the class schedule and bookings.",
-    },
-    cover: "linear-gradient(140deg,#0f1530,#2447f5 55%,#c9d3ff)",
-    images: [
-      { src: "/projects/gym-management/1-checkin.webp", alt: { ar: "تسجيل دخول المشتركين", en: "Member check-in" } },
-      { src: "/projects/gym-management/2-classes.webp", alt: { ar: "جدول الكلاسات الأسبوعي", en: "Weekly class schedule" } },
-    ],
-  },
 ];
 
-export const LATEST_PROJECTS_COUNT = 3;
+export const LATEST_PROJECTS_COUNT = 6;

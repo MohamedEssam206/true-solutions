@@ -5,14 +5,14 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { categoryLabels, projectCategories, projects, type ProjectCategory } from "@/content/projects";
 import { ScrollTrigger } from "@/lib/gsap";
-import { ProjectCard, ProjectGrid } from "@/components/ui/ProjectCard";
+import { ProjectStrip } from "@/components/ui/ProjectStrip";
 import styles from "./WorkGallery.module.css";
 
 type Filter = ProjectCategory | "all";
 
 const filters: Filter[] = ["all", ...projectCategories];
 
-/** All projects with category filter buttons. */
+/** All projects in a sliding strip, with category filter buttons. */
 export function WorkGallery({ locale, t }: { locale: Locale; t: Dictionary }) {
   const [filter, setFilter] = useState<Filter>("all");
   const matches = (category: ProjectCategory) => filter === "all" || category === filter;
@@ -34,11 +34,12 @@ export function WorkGallery({ locale, t }: { locale: Locale; t: Dictionary }) {
           ))}
         </div>
         <p className={styles.note}>{t.projects.note}</p>
-        <ProjectGrid>
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} locale={locale} hidden={!matches(project.category)} />
-          ))}
-        </ProjectGrid>
+        <ProjectStrip
+          projects={projects}
+          locale={locale}
+          isHidden={(project) => !matches(project.category)}
+          labels={{ previous: t.projects.previous, next: t.projects.next }}
+        />
         {visibleCount === 0 && <p className={styles.empty}>{t.projects.empty}</p>}
       </div>
     </section>

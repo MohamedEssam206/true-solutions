@@ -1,46 +1,60 @@
+/* Round WhatsApp button wrapped in soft, pulsing halos. */
 .float {
   position: fixed;
-  bottom: 22px;
-  right: 22px;
+  bottom: 26px;
+  right: 26px;
   z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 58px;
-  padding: 0 20px 0 18px;
-  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
   background: var(--whatsapp);
   color: #fff;
-  font: 500 15px/1 var(--font);
-  box-shadow: 0 14px 34px -10px #25d36699;
+  box-shadow:
+    0 0 0 10px #25d3661f,
+    0 0 0 22px #25d3660f,
+    0 14px 34px -8px #25d36699;
   animation: pop-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
 }
 
 .float:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 40px -10px #25d366bb;
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 12px #25d36629,
+    0 0 0 26px #25d36614,
+    0 20px 40px -8px #25d366bb;
 }
 
-/* gentle pulse ring */
-.float::before {
+.float svg {
+  position: relative;
+}
+
+/* two rings that keep expanding outwards */
+.float::before,
+.float::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  border: 2px solid var(--whatsapp);
+  border-radius: 50%;
+  border: 1.5px solid #25d36680;
   pointer-events: none;
-  animation: ping 2.4s ease-out infinite;
+  animation: ping 2.6s ease-out infinite;
+}
+
+.float::after {
+  animation-delay: 1.3s;
 }
 
 @keyframes ping {
   from {
-    opacity: 0.8;
+    opacity: 0.9;
     transform: scale(1);
   }
   to {
     opacity: 0;
-    transform: scale(1.35);
+    transform: scale(1.9);
   }
 }
 
@@ -53,12 +67,9 @@
 
 @media (max-width: 640px) {
   .float {
-    width: 58px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .label {
-    display: none;
+    bottom: 20px;
+    right: 20px;
+    width: 54px;
+    height: 54px;
   }
 }
