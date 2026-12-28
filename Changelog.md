@@ -196,3 +196,10 @@
 
 * ERP System card: the cover is now a 3840×2880 capture at the card's 4:3 shape, so the whole dashboard (side menu included) shows sharp instead of a cropped, blurry part.
 * Gozmatics store card: the clean product-page screenshot is now the cover at full card size, replacing the small framed home page whose side cards overlap their headings. The framed-cover option was removed.
+
+## 2026-12-29 (cover cache)
+
+### Fix
+
+* Changed project images now get new file names (`erp-system/cover-4x3.webp`, `gozmatics-store/1-home-v2.webp`), so browsers and the image cache stop showing the old pictures.
+* Gozmatics store home screenshot: the side-card photos no longer cover their headings; the photos were narrowed and the card texts redrawn in full.

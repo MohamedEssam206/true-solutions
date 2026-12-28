@@ -56,7 +56,7 @@ export const projects: Project[] = [
     url: "https://mizan-erp-seven.vercel.app/",
     cover: "linear-gradient(140deg,#062e2b,#0f766e 55%,#f5c056)",
     images: [
-      { src: "/projects/erp-system/1-dashboard.webp", alt: { ar: "لوحة تحكم ERP System", en: "The ERP System dashboard" } },
+      { src: "/projects/erp-system/cover-4x3.webp", alt: { ar: "لوحة تحكم ERP System", en: "The ERP System dashboard" } },
     ],
   },
   {
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     cover: "linear-gradient(140deg,#2f5143,#3f6b52 55%,#f4ebe1)",
     images: [
       { src: "/projects/gozmatics-store/3-product.webp", alt: { ar: "صفحة المنتج والأحجام والسعر", en: "Product page with sizes and price" } },
-      { src: "/projects/gozmatics-store/1-home.webp", alt: { ar: "الصفحة الرئيسية لمتجر جوزماتيكس", en: "Gozmatics store home page" } },
+      { src: "/projects/gozmatics-store/1-home-v2.webp", alt: { ar: "الصفحة الرئيسية لمتجر جوزماتيكس", en: "Gozmatics store home page" } },
       { src: "/projects/gozmatics-store/2-shop.webp", alt: { ar: "قسم العناية بالبشرة مع الفلاتر", en: "Skincare category with filters" } },
       { src: "/projects/gozmatics-store/4-orders.webp", alt: { ar: "حساب العميل وتتبع الطلبات", en: "Customer account and order tracking" } },
     ],
