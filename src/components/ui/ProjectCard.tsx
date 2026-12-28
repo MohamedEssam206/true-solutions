@@ -25,12 +25,11 @@ export function ProjectCard({ project, locale }: ProjectCardProps) {
   const coverImage = cover && (
     <Image src={cover.src} alt="" fill quality={COVER_QUALITY} sizes="(max-width: 640px) 80vw, 400px" />
   );
-  const shotClass = `${styles.cover} ${styles.shot} ${project.framed ? styles.framed : ""}`;
 
   return (
     <article className={styles.project}>
       {cover ? (
-        <div className={shotClass} style={project.framed ? { background: project.cover } : undefined}>
+        <div className={`${styles.cover} ${styles.shot}`}>
           {live ? (
             // a live site is the best demo: the cover opens it, there is no screenshot viewer
             <a href={live} target="_blank" rel="noopener noreferrer" className={styles.shotLink} aria-label={`${galleryLabels.visit[locale]}: ${title}`}>

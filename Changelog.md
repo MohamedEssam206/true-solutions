@@ -189,3 +189,10 @@
 ### Refactor
 
 * Removed the "/" language-forwarding page and the saved language preference it read.
+
+## 2026-12-29 (project covers)
+
+### Fix
+
+* ERP System card: the cover is now a 3840×2880 capture at the card's 4:3 shape, so the whole dashboard (side menu included) shows sharp instead of a cropped, blurry part.
+* Gozmatics store card: the clean product-page screenshot is now the cover at full card size, replacing the small framed home page whose side cards overlap their headings. The framed-cover option was removed.

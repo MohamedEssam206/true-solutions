@@ -192,18 +192,6 @@ a.shotLink {
   outline-offset: 2px;
 }
 
-/* ---------- framed cover: the whole screenshot on the project colours ---------- */
-
-.framed .shotLink {
-  inset: 22px;
-}
-
-.framed img {
-  object-fit: contain;
-  object-position: center;
-  filter: drop-shadow(0 18px 30px #0000004d);
-}
-
 /* ---------- link to a live site ---------- */
 
 .visit {

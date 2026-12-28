@@ -13,7 +13,10 @@ export const categoryLabels: Record<ProjectCategory | "all", Localized> = {
 };
 
 export interface ProjectImage {
-  /** Path under /public, 16:9, ideally captured at 3840×2160 so it stays sharp when zoomed. */
+  /**
+   * Path under /public, 16:9, ideally captured at 3840×2160 so it stays sharp when zoomed.
+   * A live project shows only its cover, so capture that one at the card's 4:3 (e.g. 3840×2880) to fit it whole.
+   */
   src: string;
   alt: Localized;
 }
@@ -32,8 +35,6 @@ export interface Project {
   images?: ProjectImage[];
   /** Live site: the cover and the card's link open it. */
   url?: string;
-  /** Show the whole cover screenshot framed on the cover colours, for busy designs that crop badly. */
-  framed?: boolean;
 }
 
 export const galleryLabels = {
@@ -81,11 +82,10 @@ export const projects: Project[] = [
       en: "Website design for a store selling organic and regular beauty products: search and filters, product pages with sizes and reviews, cart and wishlist, and an account for tracking orders and returns.",
     },
     cover: "linear-gradient(140deg,#2f5143,#3f6b52 55%,#f4ebe1)",
-    framed: true,
     images: [
+      { src: "/projects/gozmatics-store/3-product.webp", alt: { ar: "صفحة المنتج والأحجام والسعر", en: "Product page with sizes and price" } },
       { src: "/projects/gozmatics-store/1-home.webp", alt: { ar: "الصفحة الرئيسية لمتجر جوزماتيكس", en: "Gozmatics store home page" } },
       { src: "/projects/gozmatics-store/2-shop.webp", alt: { ar: "قسم العناية بالبشرة مع الفلاتر", en: "Skincare category with filters" } },
-      { src: "/projects/gozmatics-store/3-product.webp", alt: { ar: "صفحة المنتج والأحجام والسعر", en: "Product page with sizes and price" } },
       { src: "/projects/gozmatics-store/4-orders.webp", alt: { ar: "حساب العميل وتتبع الطلبات", en: "Customer account and order tracking" } },
     ],
   },
