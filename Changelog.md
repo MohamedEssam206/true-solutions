@@ -203,3 +203,9 @@
 
 * Changed project images now get new file names (`erp-system/cover-4x3.webp`, `gozmatics-store/1-home-v2.webp`), so browsers and the image cache stop showing the old pictures.
 * Gozmatics store home screenshot: the side-card photos no longer cover their headings; the photos were narrowed and the card texts redrawn in full.
+
+## 2026-12-29 (uniform project cards)
+
+### Improvement
+
+* Project cards are uniform: every card fills the row height, titles always take two lines, and the "Browse the live site" button sits at the same height in every card.

@@ -26,6 +26,8 @@
 
 .slot {
   flex: 0 0 clamp(270px, 28vw, 400px);
+  /* every card takes the full row height, so their buttons line up */
+  display: flex;
 }
 
 .slot[hidden] {

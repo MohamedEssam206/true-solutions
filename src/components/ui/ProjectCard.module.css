@@ -47,13 +47,22 @@
   color: var(--accent);
 }
 
+/* uniform cards: titles take two lines, the link sits at the bottom of every card */
+.project {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 .project h3 {
   margin: 4px 0;
   font-size: 24px;
+  line-height: 1.2;
+  min-height: 2lh;
 }
 
 .project p {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   color: var(--mute);
 }
 
@@ -195,6 +204,8 @@ a.shotLink {
 /* ---------- link to a live site ---------- */
 
 .visit {
+  margin-top: auto;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
