@@ -12,6 +12,24 @@ const nextConfig: NextConfig = {
     // 90 keeps project screenshots crisp on the cards; 75 is Next's default for everything else
     qualities: [75, 90],
   },
+  // English is served at the root and Arabic under /ar/: "/work/" shows the /en/work/ page.
+  async redirects() {
+    return [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path+", destination: "/:path+/", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      // after public files, so /projects/*.webp and the icons are served as they are
+      afterFiles: [
+        { source: "/", destination: "/en/" },
+        { source: "/:path((?!ar(?:/|$)|en(?:/|$)|api/|_next/).+)", destination: "/en/:path" },
+      ],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

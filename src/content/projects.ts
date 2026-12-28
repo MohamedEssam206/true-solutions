@@ -25,20 +25,39 @@ export interface Project {
   text: Localized;
   /** Cover colours, shown when a project has no screenshots yet. */
   cover: string;
-  /** Real screenshots: the first is the card cover; all of them open in the viewer. */
+  /**
+   * Real screenshots: the first is the card cover. Without a live site, all of them open in the viewer;
+   * with one, only the cover is shown and the card leads to the site instead.
+   */
   images?: ProjectImage[];
-  /** Live site, linked from the viewer. */
+  /** Live site: the cover and the card's link open it. */
   url?: string;
+  /** Show the whole cover screenshot framed on the cover colours, for busy designs that crop badly. */
+  framed?: boolean;
 }
 
 export const galleryLabels = {
   open: { ar: "عرض صور المشروع", en: "View project screenshots" },
   close: { ar: "إغلاق", en: "Close" },
-  visit: { ar: "زيارة الموقع", en: "Visit the site" },
+  visit: { ar: "تصفّح الموقع مباشرة", en: "Browse the live site" },
 } satisfies Record<string, Localized>;
 
 /** Real client work, newest first. */
 export const projects: Project[] = [
+  {
+    id: "erp-system",
+    category: "system",
+    title: { ar: "ERP System: نظام إدارة شركات بالذكاء الاصطناعي", en: "ERP System: AI-powered business management" },
+    text: {
+      ar: "نظام ERP عربي لإدارة الشركات والمشاريع من المكتب أو من الموبايل: مبيعات ومشتريات ومخزون وحسابات وموظفين، فواتير تُكتب بالصوت، ومساعدة ذكية اسمها لورا بترد على أي سؤال عن شغلك.",
+      en: "An Arabic ERP for running a company from the office or a phone: sales, purchases, inventory, accounting and staff, invoices filled in by voice, and Laura, an AI assistant that answers any question about the business.",
+    },
+    url: "https://mizan-erp-seven.vercel.app/",
+    cover: "linear-gradient(140deg,#062e2b,#0f766e 55%,#f5c056)",
+    images: [
+      { src: "/projects/erp-system/1-dashboard.webp", alt: { ar: "لوحة تحكم ERP System", en: "The ERP System dashboard" } },
+    ],
+  },
   {
     id: "siteclinic",
     category: "web",
@@ -51,9 +70,6 @@ export const projects: Project[] = [
     cover: "linear-gradient(140deg,#0d2a4a,#14385f 55%,#17b3a3)",
     images: [
       { src: "/projects/siteclinic/1-home.webp", alt: { ar: "الصفحة الرئيسية لعيادة المواقع", en: "SiteClinic home page" } },
-      { src: "/projects/siteclinic/2-services.webp", alt: { ar: "قسم ماذا نعالج والخدمات", en: "What we treat: the services" } },
-      { src: "/projects/siteclinic/3-how-it-works.webp", alt: { ar: "كيف نعمل ولماذا عيادة المواقع", en: "How it works and why SiteClinic" } },
-      { src: "/projects/siteclinic/4-services-page.webp", alt: { ar: "صفحة الخدمات بالأعراض والعلاج", en: "Services page with symptoms and fixes" } },
     ],
   },
   {
@@ -65,6 +81,7 @@ export const projects: Project[] = [
       en: "Website design for a store selling organic and regular beauty products: search and filters, product pages with sizes and reviews, cart and wishlist, and an account for tracking orders and returns.",
     },
     cover: "linear-gradient(140deg,#2f5143,#3f6b52 55%,#f4ebe1)",
+    framed: true,
     images: [
       { src: "/projects/gozmatics-store/1-home.webp", alt: { ar: "الصفحة الرئيسية لمتجر جوزماتيكس", en: "Gozmatics store home page" } },
       { src: "/projects/gozmatics-store/2-shop.webp", alt: { ar: "قسم العناية بالبشرة مع الفلاتر", en: "Skincare category with filters" } },
@@ -84,9 +101,6 @@ export const projects: Project[] = [
     cover: "linear-gradient(140deg,#0a5c8f,#1d8fd1 55%,#ffd23f)",
     images: [
       { src: "/projects/zaker/1-home.webp", alt: { ar: "الصفحة الرئيسية لذاكر", en: "Zaker home page" } },
-      { src: "/projects/zaker/2-years.webp", alt: { ar: "اختيار السنة الدراسية والكورسات", en: "Choosing a school year and its courses" } },
-      { src: "/projects/zaker/3-courses.webp", alt: { ar: "صفحة الكورسات مع البحث والفلاتر", en: "Courses page with search and filters" } },
-      { src: "/projects/zaker/4-teacher.webp", alt: { ar: "صفحة المدرس وكورساته", en: "A teacher's page and courses" } },
     ],
   },
   {
@@ -105,22 +119,7 @@ export const projects: Project[] = [
       { src: "/projects/gozmatics/1-onboarding.webp", alt: { ar: "شاشة البداية والتعريف وتسجيل الدخول", en: "Splash, onboarding and sign-in" } },
     ],
   },
-  {
-    id: "nexa-erp",
-    category: "system",
-    title: { ar: "Nexa ERP: نظام إدارة شركات", en: "Nexa ERP: business management system" },
-    text: {
-      ar: "نظام ERP سحابي متعدد الشركات بالعربية والإنجليزية: مخزون ومبيعات ومشتريات وحسابات ومرتبات، مع مساعد ذكي يراجع البيانات.",
-      en: "A multi-company cloud ERP in Arabic and English: inventory, sales, purchases, accounting and payroll, with an AI assistant that reviews the data.",
-    },
-    cover: "linear-gradient(140deg,#2b2470,#534ab7 55%,#a99cf0)",
-    images: [
-      { src: "/projects/nexa-erp/1-hero.webp", alt: { ar: "الصفحة الرئيسية لـ Nexa ERP مع لوحة التحكم", en: "Nexa ERP home page with the dashboard" } },
-      { src: "/projects/nexa-erp/2-ai-assistant.webp", alt: { ar: "قسم المساعد الذكي", en: "The AI assistant section" } },
-      { src: "/projects/nexa-erp/3-login.webp", alt: { ar: "صفحة تسجيل الدخول", en: "The sign-in page" } },
-      { src: "/projects/nexa-erp/4-modules.webp", alt: { ar: "موديولات النظام", en: "The system's modules" } },
-    ],
-  },
+
 ];
 
 export const LATEST_PROJECTS_COUNT = 6;

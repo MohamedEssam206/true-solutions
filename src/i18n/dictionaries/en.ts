@@ -93,7 +93,7 @@ export const en: Dictionary = {
     all: "All work",
   },
   projects: {
-    note: "Click the number on a project's image to see all its screenshots; for live projects, click the image to visit the site.",
+    note: "Live projects open straight in your browser from “Browse the live site”; for the rest, click the number on the image to see all the screenshots.",
     filterLabel: "Filter projects",
     empty: "No projects in this field yet.",
     previous: "Previous project",

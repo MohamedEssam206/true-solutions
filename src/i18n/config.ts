@@ -2,8 +2,6 @@ export const locales = ["ar", "en"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = "ar";
-
 /** A value written once per language. */
 export type Localized<T = string> = Record<Locale, T>;
 

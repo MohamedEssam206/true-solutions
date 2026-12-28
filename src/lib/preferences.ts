@@ -4,7 +4,6 @@
  */
 export const STORAGE_KEYS = {
   mode: "ts-mode",
-  locale: "ts-lang",
   loaderSeen: "ts-loader-seen",
   consultShown: "ts-consult-shown",
   consultClosedAt: "ts-consult-closed-at",

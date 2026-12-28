@@ -172,3 +172,20 @@
 ### Improvement
 
 * Removed the three design samples (cashier/POS, warehouse, gym) and their screenshots, so the work section shows delivered client work only. The "Design sample" label and its styles were removed, and the projects note no longer mentions samples.
+
+## 2026-12-29
+
+### Feature
+
+* ERP System added to the projects (Systems): an AI-powered Arabic ERP with voice invoices and the Laura assistant, linked to its live demo. It replaces Nexa ERP.
+* Projects with a live site now show a "Browse the live site" button and open the site from their image; their screenshot viewer and extra screenshots were removed.
+
+### Improvement
+
+* English is now served at the site root (`/`, `/work/`, `/services/…/`) and Arabic at `/ar/…`. Old `/en/…` links redirect permanently to the new addresses.
+* The Gozmatics store card shows its whole screenshot framed on the project colours instead of a tight crop.
+* Updated the hint under the project filters in both languages.
+
+### Refactor
+
+* Removed the "/" language-forwarding page and the saved language preference it read.

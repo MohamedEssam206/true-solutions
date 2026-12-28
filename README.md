@@ -57,7 +57,7 @@ Pressing *Reply* on a received request answers the visitor directly when they le
 
 ```
 src/
-  app/            routes: /ar/…, /en/…, "/" (forwards to the visitor's language), api/contact
+  app/            routes: English at the root (/, /work/ … served from /en/), Arabic at /ar/…, api/contact
   components/
     layout/       navbar, footer, theme + language switches, loader, cursor, WhatsApp button
     sections/     one file per page section (home/, about/, work/, shared/)

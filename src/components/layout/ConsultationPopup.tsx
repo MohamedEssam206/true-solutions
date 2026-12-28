@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 import { whatsappLink } from "@/content/site";
 import { onIntroDone } from "@/lib/introSignal";
 import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/preferences";
-import { sectionPath } from "@/lib/routes";
+import { pagePath, sectionPath } from "@/lib/routes";
 import { RichText } from "@/lib/richText";
 import { setScrollLocked } from "@/lib/scrollLock";
 import { Icon } from "@/components/ui/Icon";
@@ -61,7 +61,7 @@ export function ConsultationPopup({ locale, t }: { locale: Locale; t: Dictionary
     close();
     const target = sectionPath(locale, "contact");
     // already on the home page: glide to the form; otherwise open it
-    const contact = pathname === `/${locale}/` ? document.getElementById("contact") : null;
+    const contact = pathname === pagePath(locale, "home") ? document.getElementById("contact") : null;
     if (contact) requestAnimationFrame(() => contact.scrollIntoView({ behavior: "smooth" }));
     else router.push(target);
   };
