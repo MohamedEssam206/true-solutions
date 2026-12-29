@@ -209,3 +209,9 @@
 ### Improvement
 
 * Project cards are uniform: every card fills the row height, titles always take two lines, and the "Browse the live site" button sits at the same height in every card.
+
+## 2026-12-29 (remove SiteClinic)
+
+### Fix
+
+* Removed the SiteClinic project and its screenshot from the projects list; it is not a True Solutions project.

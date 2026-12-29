@@ -60,20 +60,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "siteclinic",
-    category: "web",
-    title: { ar: "عيادة المواقع: إصلاح وصيانة المواقع", en: "SiteClinic: website repair and care" },
-    text: {
-      ar: "موقع لخدمة فحص وإصلاح وصيانة وحماية مواقع WordPress وLaravel: كشف مجاني، خدمات وأسعار واضحة، حالات عالجناها، وطلب كشف بخطوات بسيطة، بالعربية والإنجليزية مع وضع ليلي.",
-      en: "A site for a service that checks, repairs, maintains and secures WordPress and Laravel websites: free check-up, clear services and pricing, case studies and a simple request flow, in Arabic and English with dark mode.",
-    },
-    url: "https://sitecliniceg.com/",
-    cover: "linear-gradient(140deg,#0d2a4a,#14385f 55%,#17b3a3)",
-    images: [
-      { src: "/projects/siteclinic/1-home.webp", alt: { ar: "الصفحة الرئيسية لعيادة المواقع", en: "SiteClinic home page" } },
-    ],
-  },
-  {
     id: "gozmatics-store",
     category: "store",
     title: { ar: "جوزماتيكس: متجر تجميل إلكتروني", en: "Gozmatics: online beauty store" },
